@@ -1,0 +1,24 @@
+downloaded taxi_zone_lookup.csv                           12,331 
+downloaded yellow_tripdata_2017-10.parquet           136,742,510 9768672
+downloaded yellow_tripdata_2017-11.parquet           131,062,706 9284803
+downloaded yellow_tripdata_2017-12.parquet           134,255,377 9508501
+downloaded yellow_tripdata_2018-10.parquet           126,899,602 8834520
+downloaded yellow_tripdata_2018-11.parquet           117,170,616 8155449
+downloaded yellow_tripdata_2018-12.parquet           117,845,011 8195675
+downloaded yellow_tripdata_2019-10.parquet           106,293,373 7213891
+downloaded yellow_tripdata_2019-11.parquet           100,872,983 6878111
+downloaded yellow_tripdata_2019-12.parquet           101,044,777 6896317
+downloaded yellow_tripdata_2022-10.parquet            57,061,938 3675411
+downloaded yellow_tripdata_2022-11.parquet            50,106,631 3252717
+downloaded yellow_tripdata_2022-12.parquet            53,640,739 3399549
+downloaded yellow_tripdata_2023-10.parquet            59,009,059 3522285
+downloaded yellow_tripdata_2023-11.parquet            56,094,653 3339715
+downloaded yellow_tripdata_2023-12.parquet            56,804,275 3376567
+downloaded yellow_tripdata_2024-10.parquet            64,346,071 3833771
+downloaded yellow_tripdata_2024-11.parquet            60,658,709 3646369
+downloaded yellow_tripdata_2024-12.parquet            61,524,085 3668371
+downloaded yellow_tripdata_2025-10.parquet            75,267,589 4428699
+downloaded yellow_tripdata_2025-11.parquet            71,134,255 4181444
+downloaded yellow_tripdata_2025-12.parquet            73,701,327 4305006
+
+21 parquet files, 1,811,536,286 bytes, 119,365,843 raw rows -> data/manifest.csv

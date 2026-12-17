@@ -1,0 +1,8 @@
+data/raw/
+*.part
+__pycache__/
+.DS_Store
+
+# course material and internal planning (not part of the public deliverable)
+2026 NYCU Data Mining Final Project.pdf
+Christmas_Taxi_Experiment_Plan.md
