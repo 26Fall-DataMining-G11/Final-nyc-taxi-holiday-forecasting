@@ -1,0 +1,37 @@
+case,year,dow,holiday,paired_mean,ratio
+"Penn Station, Dec 25 12-18h",2017,Monday,2374,2973.0,0.799
+"Penn Station, Dec 25 12-18h",2018,Tuesday,2100,2690.5,0.781
+"Penn Station, Dec 25 12-18h",2019,Wednesday,1360,2564.5,0.53
+"Penn Station, Dec 25 12-18h",2022,Sunday,927,952.5,0.973
+"Penn Station, Dec 25 12-18h",2023,Monday,816,1096.0,0.745
+"Penn Station, Dec 25 12-18h",2024,Wednesday,907,1293.0,0.701
+"Times Sq, Dec 24 18-24h",2017,Sunday,3111,3371.5,0.923
+"Times Sq, Dec 24 18-24h",2018,Monday,2476,4279.5,0.579
+"Times Sq, Dec 24 18-24h",2019,Tuesday,2075,3741.5,0.555
+"Times Sq, Dec 24 18-24h",2022,Saturday,1259,515.0,2.445
+"Times Sq, Dec 24 18-24h",2023,Sunday,799,1228.5,0.65
+"Times Sq, Dec 24 18-24h",2024,Tuesday,1096,2075.5,0.528
+"Midtown Center, Dec 24 18-24h",2017,Sunday,2724,2882.5,0.945
+"Midtown Center, Dec 24 18-24h",2018,Monday,2404,4898.5,0.491
+"Midtown Center, Dec 24 18-24h",2019,Tuesday,2252,4469.5,0.504
+"Midtown Center, Dec 24 18-24h",2022,Saturday,1114,797.5,1.397
+"Midtown Center, Dec 24 18-24h",2023,Sunday,931,1227.5,0.758
+"Midtown Center, Dec 24 18-24h",2024,Tuesday,1301,3121.0,0.417
+"Lincoln Square East, Dec 24 18-24h",2017,Sunday,2840,3245.0,0.875
+"Lincoln Square East, Dec 24 18-24h",2018,Monday,2431,3479.5,0.699
+"Lincoln Square East, Dec 24 18-24h",2019,Tuesday,2035,3298.0,0.617
+"Lincoln Square East, Dec 24 18-24h",2022,Saturday,854,1907.5,0.448
+"Lincoln Square East, Dec 24 18-24h",2023,Sunday,821,1217.5,0.674
+"Lincoln Square East, Dec 24 18-24h",2024,Tuesday,912,2224.5,0.41
+"All Manhattan, Dec 24 18-24h",2017,Sunday,58191,69890.5,0.833
+"All Manhattan, Dec 24 18-24h",2018,Monday,50196,88208.0,0.569
+"All Manhattan, Dec 24 18-24h",2019,Tuesday,44178,83777.0,0.527
+"All Manhattan, Dec 24 18-24h",2022,Saturday,18707,37722.0,0.496
+"All Manhattan, Dec 24 18-24h",2023,Sunday,17752,22209.5,0.799
+"All Manhattan, Dec 24 18-24h",2024,Tuesday,21773,48450.0,0.449
+"All Manhattan, Dec 25 12-18h",2017,Monday,50079,89615.5,0.559
+"All Manhattan, Dec 25 12-18h",2018,Tuesday,41905,83147.0,0.504
+"All Manhattan, Dec 25 12-18h",2019,Wednesday,34435,76313.0,0.451
+"All Manhattan, Dec 25 12-18h",2022,Sunday,17673,33148.0,0.533
+"All Manhattan, Dec 25 12-18h",2023,Monday,16566,35401.5,0.468
+"All Manhattan, Dec 25 12-18h",2024,Wednesday,19947,41677.0,0.479
