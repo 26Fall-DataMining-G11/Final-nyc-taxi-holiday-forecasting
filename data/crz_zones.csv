@@ -1,0 +1,70 @@
+zone,name,crz,note
+4,Alphabet City,in,
+12,Battery Park,in,
+13,Battery Park City,in,
+24,Bloomingdale,out,
+41,Central Harlem,out,
+42,Central Harlem North,out,
+43,Central Park,out,Central Park starts at 59th St; park itself is outside
+45,Chinatown,in,
+48,Clinton East,in,north end at 59th St
+50,Clinton West,in,north end at 59th St
+68,East Chelsea,in,
+74,East Harlem North,out,
+75,East Harlem South,out,
+79,East Village,in,
+87,Financial District North,in,
+88,Financial District South,in,
+90,Flatiron,in,
+100,Garment District,in,
+103,Governor's Island/Ellis Island/Liberty Island,excluded,not on Manhattan street grid; excluded from CRZ slice
+104,Governor's Island/Ellis Island/Liberty Island,excluded,not on Manhattan street grid; excluded from CRZ slice
+105,Governor's Island/Ellis Island/Liberty Island,excluded,not on Manhattan street grid; excluded from CRZ slice
+107,Gramercy,in,
+113,Greenwich Village North,in,
+114,Greenwich Village South,in,
+116,Hamilton Heights,out,
+120,Highbridge Park,out,
+125,Hudson Sq,in,
+127,Inwood,out,
+128,Inwood Hill Park,out,
+137,Kips Bay,in,
+140,Lenox Hill East,out,south end at 60th St; zone lies north of it
+141,Lenox Hill West,out,south end at 60th St; zone lies north of it
+142,Lincoln Square East,out,south end near 59th-60th St; most of zone is north
+143,Lincoln Square West,out,
+144,Little Italy/NoLiTa,in,
+148,Lower East Side,in,
+151,Manhattan Valley,out,
+152,Manhattanville,out,
+153,Marble Hill,out,
+158,Meatpacking/West Village West,in,
+161,Midtown Center,in,
+162,Midtown East,in,
+163,Midtown North,in,south edge of Central Park; zone lies south of 60th St
+164,Midtown South,in,
+166,Morningside Heights,out,
+170,Murray Hill,in,
+186,Penn Station/Madison Sq West,in,
+194,Randalls Island,out,
+202,Roosevelt Island,excluded,not on Manhattan street grid; excluded from CRZ slice
+209,Seaport,in,
+211,SoHo,in,
+224,Stuy Town/Peter Cooper Village,in,
+229,Sutton Place/Turtle Bay North,in,north end near 59th St; zone lies south of 60th St
+230,Times Sq/Theatre District,in,
+231,TriBeCa/Civic Center,in,
+232,Two Bridges/Seward Park,in,
+233,UN/Turtle Bay South,in,
+234,Union Sq,in,
+236,Upper East Side North,out,
+237,Upper East Side South,out,
+238,Upper West Side North,out,
+239,Upper West Side South,out,
+243,Washington Heights North,out,
+244,Washington Heights South,out,
+246,West Chelsea/Hudson Yards,in,
+249,West Village,in,
+261,World Trade Center,in,
+262,Yorkville East,out,
+263,Yorkville West,out,
