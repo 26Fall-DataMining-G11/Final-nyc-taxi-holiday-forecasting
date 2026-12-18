@@ -1,0 +1,122 @@
+
+fold -> 2022: base MAE christmas 8.499
+  zone                             xmas +0.154 [-0.169, +0.467]  tg +1.458  dec +0.601
+  month                            xmas +0.173 [+0.040, +0.318]  tg +0.219  dec +0.511
+  day                              xmas +4.290 [+2.819, +5.821]  tg +1.949  dec +1.806
+  dow                              xmas +0.331 [+0.119, +0.583]  tg +0.019  dec +0.395
+  hour                             xmas +1.527 [+0.753, +2.301]  tg +1.616  dec +1.039
+  lag2                             xmas +3.338 [+2.577, +4.123]  tg +5.432  dec +1.987
+  lag24                            xmas +4.208 [+2.362, +6.287]  tg +4.184  dec +7.231
+  lag168                           xmas -0.044 [-0.200, +0.125]  tg +0.366  dec +0.389
+  roll6_mean                       xmas +0.317 [+0.192, +0.455]  tg +0.137  dec +0.244
+  roll6_std                        xmas -0.002 [-0.053, +0.063]  tg +0.067  dec -0.001
+  week4_mean                       xmas +18.092 [+13.032, +23.377]  tg +23.769  dec +46.571
+  recent_vs_lastweek               xmas +1.215 [+0.600, +1.898]  tg +0.568  dec +1.139
+  is_xmas_eve                      xmas -0.147 [-0.291, -0.027]  tg +0.001  dec +0.001
+  is_xmas                          xmas +0.031 [-0.163, +0.205]  tg +0.007  dec +0.004
+  is_tg                            xmas +0.007 [+0.003, +0.011]  tg +0.118  dec +0.005
+  is_tg_next                       xmas -0.007 [-0.011, -0.003]  tg +0.106  dec +0.002
+  days_to_holiday                  xmas +1.031 [+0.526, +1.509]  tg +0.281  dec +0.450
+  pre_holiday_weekend              xmas -0.005 [-0.012, +0.000]  tg +0.003  dec -0.001
+  hol_block                        xmas +0.847 [+0.352, +1.331]  tg +2.833  dec +0.056
+  holiday_weekend                  xmas -0.431 [-0.899, -0.049]  tg +0.009  dec +0.011
+  holiday_eve_night                xmas -0.033 [-0.100, +0.012]  tg -0.050  dec +0.019
+  hsi                              xmas +0.219 [-0.094, +0.562]  tg +0.947  dec +0.141
+  hsi_years                        xmas -0.015 [-0.080, +0.056]  tg +0.052  dec -0.000
+  [group] base calendar            xmas +4.421 [+3.064, +6.040]  tg +3.915  dec +2.752
+  [group] recent volume            xmas +4.374 [+3.437, +5.355]  tg +6.224  dec +3.356
+  [group] daily/weekly cycle       xmas +28.921 [+22.793, +35.121]  tg +35.206  dec +63.170
+  [group] holiday calendar (F)     xmas +1.951 [+1.188, +2.781]  tg +4.699  dec +0.601
+  [group] HSI (S)                  xmas +0.243 [-0.083, +0.590]  tg +0.997  dec +0.151
+
+fold -> 2023: base MAE christmas 5.905
+  zone                             xmas +0.401 [+0.246, +0.555]  tg +1.451  dec +0.666
+  month                            xmas +0.257 [+0.090, +0.425]  tg +0.048  dec +0.630
+  day                              xmas +3.407 [+1.947, +4.905]  tg +2.583  dec +2.061
+  dow                              xmas +0.511 [+0.291, +0.715]  tg +0.216  dec +0.583
+  hour                             xmas +1.384 [+0.886, +1.914]  tg +2.251  dec +1.306
+  lag2                             xmas +3.453 [+2.794, +4.208]  tg +5.075  dec +2.565
+  lag24                            xmas +4.744 [+2.726, +6.712]  tg +4.559  dec +9.421
+  lag168                           xmas +0.156 [+0.013, +0.273]  tg +0.230  dec +1.027
+  roll6_mean                       xmas +0.139 [+0.049, +0.233]  tg +0.115  dec +0.191
+  roll6_std                        xmas -0.007 [-0.086, +0.056]  tg +0.076  dec +0.057
+  week4_mean                       xmas +17.937 [+13.919, +22.080]  tg +22.234  dec +47.589
+  recent_vs_lastweek               xmas +1.543 [+0.848, +2.274]  tg +1.480  dec +1.438
+  is_xmas_eve                      xmas +0.049 [-0.010, +0.123]  tg +0.001  dec +0.003
+  is_xmas                          xmas +0.112 [+0.046, +0.177]  tg +0.003  dec +0.002
+  is_tg                            xmas +0.002 [-0.001, +0.005]  tg +0.283  dec +0.003
+  is_tg_next                       xmas +0.001 [-0.000, +0.003]  tg +0.020  dec +0.000
+  days_to_holiday                  xmas +0.229 [+0.022, +0.438]  tg +0.574  dec +0.367
+  pre_holiday_weekend              xmas -0.001 [-0.003, +0.001]  tg +0.001  dec +0.001
+  hol_block                        xmas +2.078 [+0.791, +3.319]  tg +2.652  dec +0.067
+  holiday_weekend                  xmas +0.071 [-0.004, +0.163]  tg +0.001  dec +0.002
+  holiday_eve_night                xmas +0.052 [+0.005, +0.124]  tg +0.104  dec +0.017
+  hsi                              xmas +0.230 [-0.007, +0.496]  tg +0.469  dec +0.116
+  hsi_years                        xmas -0.033 [-0.120, +0.037]  tg +0.011  dec -0.000
+  [group] base calendar            xmas +3.906 [+2.424, +5.590]  tg +5.175  dec +3.283
+  [group] recent volume            xmas +4.746 [+3.709, +5.724]  tg +6.062  dec +4.304
+  [group] daily/weekly cycle       xmas +32.766 [+28.328, +37.313]  tg +34.916  dec +65.399
+  [group] holiday calendar (F)     xmas +3.536 [+1.789, +5.146]  tg +4.892  dec +0.519
+  [group] HSI (S)                  xmas +0.252 [-0.009, +0.533]  tg +0.360  dec +0.116
+
+fold -> 2024: base MAE christmas 6.569
+  zone                             xmas +0.514 [+0.373, +0.650]  tg +1.769  dec +0.718
+  month                            xmas +0.253 [+0.129, +0.385]  tg -0.066  dec +0.528
+  day                              xmas +5.559 [+3.343, +7.665]  tg +3.163  dec +1.920
+  dow                              xmas +0.033 [-0.021, +0.096]  tg +0.174  dec +0.705
+  hour                             xmas +1.510 [+1.006, +1.984]  tg +2.481  dec +1.405
+  lag2                             xmas +4.010 [+3.310, +4.698]  tg +4.878  dec +3.620
+  lag24                            xmas +6.554 [+3.601, +9.330]  tg +5.598  dec +10.779
+  lag168                           xmas +0.074 [-0.153, +0.272]  tg +0.394  dec +1.702
+  roll6_mean                       xmas +0.210 [+0.136, +0.288]  tg +0.185  dec +0.168
+  roll6_std                        xmas +0.061 [-0.068, +0.163]  tg +0.177  dec +0.073
+  week4_mean                       xmas +21.134 [+15.031, +27.241]  tg +24.482  dec +50.103
+  recent_vs_lastweek               xmas +2.328 [+1.236, +3.338]  tg +2.176  dec +1.953
+  is_xmas_eve                      xmas +0.043 [-0.006, +0.109]  tg -0.000  dec +0.002
+  is_xmas                          xmas +0.134 [+0.065, +0.225]  tg +0.001  dec +0.010
+  is_tg                            xmas -0.002 [-0.007, +0.003]  tg +0.249  dec +0.007
+  is_tg_next                       xmas -0.000 [-0.001, +0.001]  tg +0.045  dec +0.000
+  days_to_holiday                  xmas +0.489 [+0.296, +0.668]  tg +0.577  dec +0.349
+  pre_holiday_weekend              xmas +0.000 [-0.001, +0.002]  tg +0.001  dec -0.003
+  hol_block                        xmas +2.032 [+1.058, +2.927]  tg +1.844  dec +0.051
+  holiday_weekend                  xmas +0.000 [+0.000, +0.000]  tg +0.000  dec +0.000
+  holiday_eve_night                xmas -0.056 [-0.161, +0.012]  tg +0.049  dec +0.020
+  hsi                              xmas +0.921 [+0.556, +1.290]  tg +1.079  dec +0.175
+  hsi_years                        xmas +0.041 [+0.011, +0.071]  tg +0.006  dec +0.001
+  [group] base calendar            xmas +6.146 [+4.015, +8.393]  tg +6.381  dec +3.268
+  [group] recent volume            xmas +5.746 [+4.468, +6.872]  tg +6.162  dec +5.985
+  [group] daily/weekly cycle       xmas +36.755 [+31.084, +42.685]  tg +37.825  dec +69.025
+  [group] holiday calendar (F)     xmas +3.326 [+1.857, +4.701]  tg +4.504  dec +0.476
+  [group] HSI (S)                  xmas +0.956 [+0.585, +1.353]  tg +0.908  dec +0.175
+
+== 3-fold mean, christmas ==
+                      target    kind                group   xmas  xmas_min  years_ci_excl_0     tg    dec
+  [group] daily/weekly cycle   group   daily/weekly cycle 32.814    28.921                3 35.982 65.865
+       [group] recent volume   group        recent volume  4.955     4.374                3  6.149  4.548
+       [group] base calendar   group        base calendar  4.824     3.906                3  5.157  3.101
+[group] holiday calendar (F)   group holiday calendar (F)  2.938     1.951                3  4.698  0.532
+             [group] HSI (S)   group              HSI (S)  0.484     0.243                1  0.755  0.148
+                  week4_mean feature   daily/weekly cycle 19.055    17.937                3 23.495 48.088
+                       lag24 feature   daily/weekly cycle  5.168     4.208                3  4.780  9.144
+                         day feature        base calendar  4.419     3.407                3  2.565  1.929
+                        lag2 feature        recent volume  3.600     3.338                3  5.128  2.724
+          recent_vs_lastweek feature        recent volume  1.695     1.215                3  1.408  1.510
+                   hol_block feature holiday calendar (F)  1.652     0.847                3  2.443  0.058
+                        hour feature        base calendar  1.474     1.384                3  2.116  1.250
+             days_to_holiday feature holiday calendar (F)  0.583     0.229                3  0.477  0.388
+                         hsi feature              HSI (S)  0.457     0.219                1  0.832  0.144
+                        zone feature        base calendar  0.356     0.154                2  1.560  0.662
+                         dow feature        base calendar  0.292     0.033                2  0.136  0.561
+                       month feature        base calendar  0.228     0.173                3  0.067  0.557
+                  roll6_mean feature        recent volume  0.222     0.139                3  0.145  0.201
+                     is_xmas feature holiday calendar (F)  0.092     0.031                2  0.003  0.006
+                      lag168 feature   daily/weekly cycle  0.062    -0.044                1  0.330  1.039
+                   roll6_std feature        recent volume  0.017    -0.007                0  0.107  0.043
+                       is_tg feature holiday calendar (F)  0.002    -0.002                1  0.217  0.005
+         pre_holiday_weekend feature holiday calendar (F) -0.002    -0.005                0  0.002 -0.001
+                  is_tg_next feature holiday calendar (F) -0.002    -0.007                1  0.057  0.001
+                   hsi_years feature              HSI (S) -0.002    -0.033                1  0.023  0.000
+           holiday_eve_night feature holiday calendar (F) -0.013    -0.056                1  0.034  0.019
+                 is_xmas_eve feature holiday calendar (F) -0.019    -0.147                1  0.001  0.002
+             holiday_weekend feature holiday calendar (F) -0.120    -0.431                1  0.003  0.004
+{"model": "C", "params": {"num_leaves": 63, "min_child_samples": 200, "n_estimators": 1000}, "n_shuffle": 5, "n_boot": 1000, "block_h": 6, "seed": 42, "lightgbm": "4.7.0", "runtime_s": 572.3}

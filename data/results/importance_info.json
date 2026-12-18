@@ -1,0 +1,14 @@
+{
+  "model": "C",
+  "params": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "n_shuffle": 5,
+  "n_boot": 1000,
+  "block_h": 6,
+  "seed": 42,
+  "lightgbm": "4.7.0",
+  "runtime_s": 572.3
+}
