@@ -1,0 +1,47 @@
+model rows 600,714; features: R 12, F 9, S 2, C 23
+
+fold -> 2022; Set B: ['week4_mean', 'zone', 'lag168', 'hour', 'lag24', 'hol_block', 'lag2', 'day', 'roll6_mean', 'is_xmas', 'roll6_std', 'is_tg']
+  A     8 features   10.8s
+  B    12 features    9.7s
+  R    12 features    9.7s
+  R+F  21 features    9.9s
+  C    23 features   10.8s
+  C-F  14 features   10.2s
+method   MAE   WAPE  bias  top14_cov
+     A 8.641 26.238 4.705     55.788
+     B 7.553 22.935 1.850     55.646
+     R 8.785 26.675 5.282     56.221
+   R+F 8.307 25.225 4.035     55.911
+     C 8.499 25.809 2.781     55.580
+   C-F 8.118 24.651 1.948     55.584
+
+fold -> 2023; Set B: ['week4_mean', 'zone', 'lag168', 'hour', 'lag24', 'hol_block', 'lag2', 'day', 'roll6_mean', 'is_xmas', 'roll6_std', 'dow']
+  A     8 features   10.6s
+  B    12 features   10.9s
+  R    12 features   11.0s
+  R+F  21 features   11.2s
+  C    23 features   11.2s
+  C-F  14 features   11.5s
+method   MAE   WAPE   bias  top14_cov
+     A 6.292 21.311 -0.049     55.209
+     B 5.949 20.146  0.753     55.490
+     R 6.538 22.142  0.726     54.925
+   R+F 6.004 20.333  0.807     55.507
+     C 5.905 19.997 -0.948     55.338
+   C-F 6.192 20.969 -1.502     55.194
+
+fold -> 2024; Set B: ['week4_mean', 'zone', 'lag168', 'hour', 'lag24', 'hol_block', 'lag2', 'is_xmas', 'roll6_mean', 'holiday_weekend', 'roll6_std', 'month']
+  A     8 features   11.5s
+  B    12 features   12.1s
+  R    12 features   12.4s
+  R+F  21 features   15.1s
+  C    23 features   14.8s
+  C-F  14 features   14.7s
+method   MAE   WAPE   bias  top14_cov
+     A 7.214 20.114  0.346     54.407
+     B 6.647 18.533  1.078     54.931
+     R 7.624 21.256  1.073     54.348
+   R+F 6.824 19.027  1.082     54.881
+     C 6.569 18.315  0.551     54.785
+   C-F 6.672 18.604 -0.105     55.081
+{"params": {"num_leaves": 63, "min_child_samples": 200, "n_estimators": 1000}, "learning_rate": 0.05, "objective": "l1", "seed": 42, "k_setB": 12, "lightgbm": "4.7.0", "runtime_s": 224.2}

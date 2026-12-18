@@ -1,0 +1,7 @@
+test_year,method,alpha,refit_s,num_leaves,min_child_samples,n_estimators,predict_s
+2022,ridge_R,100.0,0.3,,,,
+2022,lgbm_R,,3.3,31.0,200.0,500.0,0.3
+2023,ridge_R,100.0,0.4,,,,
+2023,lgbm_R,,3.9,31.0,200.0,500.0,0.55
+2024,ridge_R,100.0,0.5,,,,
+2024,lgbm_R,,5.9,31.0,200.0,500.0,0.65

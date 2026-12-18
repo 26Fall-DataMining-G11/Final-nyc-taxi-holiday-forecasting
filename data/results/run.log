@@ -1,0 +1,109 @@
+model rows: 600,714 (excluded 5,382 Nov-Dec rows touching the DST duplicate hour)
+
+fold: train [2017, 2018, 2019] -> test 2022
+  tune ridge {'alpha': 0.1} val2019 MAE 22.3140
+  tune ridge {'alpha': 1} val2019 MAE 22.3143
+  tune ridge {'alpha': 10} val2019 MAE 22.3085
+  tune ridge {'alpha': 100} val2019 MAE 22.2736
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 200} val2019 MAE 16.2377
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 500} val2019 MAE 16.1359
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 1000} val2019 MAE 16.1359
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 200} val2019 MAE 16.2255
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 500} val2019 MAE 15.9701
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 1000} val2019 MAE 15.9589
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 200} val2019 MAE 15.6062
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 500} val2019 MAE 15.4068
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000} val2019 MAE 15.3874
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 200} val2019 MAE 15.5732
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 500} val2019 MAE 15.3121
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 1000} val2019 MAE 15.2070
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 200} val2019 MAE 15.3094
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 500} val2019 MAE 15.1108
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 1000} val2019 MAE 15.0256
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 200} val2019 MAE 15.2643
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 500} val2019 MAE 15.0423
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 1000} val2019 MAE 14.9819
+   method     MAE    WAPE    bias  top14_cov
+zone_mean 114.044 346.306 113.983     50.114
+   lag168  30.818  93.582  28.651     52.346
+     lag2  12.929  39.260   0.706     52.922
+  ridge_R  12.298  37.345  -3.674     50.636
+   lgbm_R   8.785  26.675   5.282     56.221
+
+fold: train [2017, 2018, 2019, 2022] -> test 2023
+  tune ridge {'alpha': 0.1} val2022 MAE 13.3735
+  tune ridge {'alpha': 1} val2022 MAE 13.3749
+  tune ridge {'alpha': 10} val2022 MAE 13.3690
+  tune ridge {'alpha': 100} val2022 MAE 13.3284
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 200} val2022 MAE 9.3918
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 500} val2022 MAE 9.3455
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 1000} val2022 MAE 9.3454
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 200} val2022 MAE 9.3898
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 500} val2022 MAE 9.3073
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 1000} val2022 MAE 9.3022
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 200} val2022 MAE 9.0963
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 500} val2022 MAE 9.0344
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000} val2022 MAE 9.0231
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 200} val2022 MAE 9.1171
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 500} val2022 MAE 9.0212
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 1000} val2022 MAE 8.9856
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 200} val2022 MAE 8.9340
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 500} val2022 MAE 8.8678
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 1000} val2022 MAE 8.8440
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 200} val2022 MAE 8.9069
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 500} val2022 MAE 8.8422
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 1000} val2022 MAE 8.8179
+   method    MAE    WAPE   bias  top14_cov
+zone_mean 95.337 322.882 95.250     49.726
+   lag168 29.036  98.337 27.016     53.679
+     lag2 11.870  40.200  0.992     51.825
+  ridge_R 13.024  44.110 -1.443     50.887
+   lgbm_R  6.538  22.142  0.726     54.925
+
+fold: train [2017, 2018, 2019, 2022, 2023] -> test 2024
+  tune ridge {'alpha': 0.1} val2023 MAE 13.4354
+  tune ridge {'alpha': 1} val2023 MAE 13.4393
+  tune ridge {'alpha': 10} val2023 MAE 13.4353
+  tune ridge {'alpha': 100} val2023 MAE 13.4169
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 200} val2023 MAE 9.2507
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 500} val2023 MAE 9.2157
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 1000} val2023 MAE 9.2156
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 200} val2023 MAE 9.2543
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 500} val2023 MAE 9.2258
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 1000} val2023 MAE 9.2251
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 200} val2023 MAE 8.8229
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 500} val2023 MAE 8.7759
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000} val2023 MAE 8.7759
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 200} val2023 MAE 8.7975
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 500} val2023 MAE 8.6833
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 1000} val2023 MAE 8.6734
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 200} val2023 MAE 8.5451
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 500} val2023 MAE 8.4031
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 1000} val2023 MAE 8.3607
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 200} val2023 MAE 8.5516
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 500} val2023 MAE 8.3577
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 1000} val2023 MAE 8.2512
+   method    MAE    WAPE   bias  top14_cov
+zone_mean 76.275 212.668 75.860     50.108
+   lag168 40.855 113.911 39.018     53.225
+     lag2 13.863  38.652  0.471     51.613
+  ridge_R 16.955  47.274  6.801     49.318
+   lgbm_R  7.624  21.256  1.073     54.348
+{
+  "python": "3.14.6",
+  "lightgbm": "4.7.0",
+  "sklearn": "1.9.0",
+  "pandas": "3.0.3",
+  "numpy": "2.4.6",
+  "seed": 42,
+  "model_rows": 600714,
+  "runtime_s": 332.5,
+  "christmas_MAE_3fold_mean": {
+    "lgbm_R": 7.6487,
+    "lag2": 12.8873,
+    "ridge_R": 14.0927,
+    "lag168": 33.5697,
+    "zone_mean": 95.2186
+  },
+  "strongest_baseline": "lgbm_R"
+}

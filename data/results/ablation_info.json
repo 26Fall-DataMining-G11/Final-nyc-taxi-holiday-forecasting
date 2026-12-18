@@ -1,0 +1,13 @@
+{
+  "params": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "learning_rate": 0.05,
+  "objective": "l1",
+  "seed": 42,
+  "k_setB": 12,
+  "lightgbm": "4.7.0",
+  "runtime_s": 224.2
+}

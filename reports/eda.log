@@ -1,0 +1,51 @@
+training rows 2017-2019: 300,357  (Christmas Eve/Day rows 9,936)
+
+association with y (2017-2019 Nov-Dec):
+           feature        type  MI_all  MI_christmas  rho_all  rho_christmas  rho_dec_other
+              zone categorical   0.919         0.846      NaN            NaN            NaN
+             month categorical   0.003         0.000      NaN            NaN            NaN
+               day categorical   0.006         0.007      NaN            NaN            NaN
+               dow categorical   0.009         0.019      NaN            NaN            NaN
+              hour categorical   0.111         0.139      NaN            NaN            NaN
+              lag2     numeric   1.030         1.017    0.923          0.927          0.923
+             lag24     numeric   1.342         1.218    0.960          0.957          0.962
+            lag168     numeric   1.471         0.997    0.972          0.925          0.974
+        roll6_mean     numeric   0.737         0.663    0.817          0.800          0.818
+         roll6_std     numeric   0.640         0.628    0.732          0.715          0.735
+        week4_mean     numeric   1.645         1.024    0.979          0.926          0.981
+recent_vs_lastweek     numeric   0.425         0.396    0.030         -0.303          0.038
+
+numeric pairs with |rho| >= 0.9:
+  lag2                 lag168               0.903
+  lag2                 roll6_mean           0.921
+  lag2                 week4_mean           0.908
+  lag24                lag168               0.948
+  lag24                week4_mean           0.955
+  lag168               week4_mean           0.991
+
+H1 last-week rule, Manhattan zone-hours:
+                     MAE   bias    WAPE
+day    kind                            
+Dec 24 holiday     57.92  51.97   56.42
+       paired -14  18.52  -2.48   12.33
+       paired -7   18.18  -5.32   11.68
+Dec 25 holiday     98.38  94.01  150.36
+       paired -14  18.26  -4.53   11.55
+       paired -7   20.13  -3.05   12.52
+
+H3 zone response repeatability (Spearman rho of ratios between years, zones with paired >= 100 trips/day):
+  Dec 24: ratio range 0.45-1.30, median 0.71
+  Dec 25: ratio range 0.21-0.97, median 0.45
+  Thanksgiving: ratio range 0.35-1.57, median 0.62
+         day      pair   rho  zones
+      Dec 24 2017-2018 0.391     58
+      Dec 24 2018-2019 0.948     58
+      Dec 24 2017-2019 0.465     58
+      Dec 25 2017-2018 0.959     58
+      Dec 25 2018-2019 0.966     58
+      Dec 25 2017-2019 0.946     58
+Thanksgiving 2017-2018 0.948     58
+Thanksgiving 2018-2019 0.901     58
+Thanksgiving 2017-2019 0.929     58
+
+Thanksgiving dates: ['2017-11-23', '2018-11-22', '2019-11-28']
