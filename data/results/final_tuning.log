@@ -1,0 +1,52 @@
+  tune ridge {'alpha': 0.1} val2024 MAE 14.2364
+  tune ridge {'alpha': 1} val2024 MAE 14.2337
+  tune ridge {'alpha': 10} val2024 MAE 14.2336
+  tune ridge {'alpha': 100} val2024 MAE 14.2245
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 200} val2024 MAE 10.3186
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 500} val2024 MAE 10.3004
+  tune lgb {'num_leaves': 15, 'min_child_samples': 50, 'n_estimators': 1000} val2024 MAE 10.3004
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 200} val2024 MAE 10.3209
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 500} val2024 MAE 10.2994
+  tune lgb {'num_leaves': 15, 'min_child_samples': 200, 'n_estimators': 1000} val2024 MAE 10.2994
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 200} val2024 MAE 9.8304
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 500} val2024 MAE 9.7813
+  tune lgb {'num_leaves': 31, 'min_child_samples': 50, 'n_estimators': 1000} val2024 MAE 9.7813
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 200} val2024 MAE 9.8337
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 500} val2024 MAE 9.8106
+  tune lgb {'num_leaves': 31, 'min_child_samples': 200, 'n_estimators': 1000} val2024 MAE 9.8106
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 200} val2024 MAE 9.5656
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 500} val2024 MAE 9.4926
+  tune lgb {'num_leaves': 63, 'min_child_samples': 50, 'n_estimators': 1000} val2024 MAE 9.4926
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 200} val2024 MAE 9.5533
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 500} val2024 MAE 9.4242
+  tune lgb {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 1000} val2024 MAE 9.3365
+{
+  "train_years": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023,
+    2024
+  ],
+  "inner_fit_years": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023
+  ],
+  "inner_val_year": 2024,
+  "ridge": {
+    "alpha": 100.0
+  },
+  "lgbm": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "learning_rate": 0.05,
+  "objective": "l1",
+  "seed": 42,
+  "runtime_s": 394.7
+}

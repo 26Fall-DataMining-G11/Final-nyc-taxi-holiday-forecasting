@@ -17,8 +17,8 @@ Plan section 4, steps 1-3 and 5:
   not dropped here. The same rule on holidays gives holiday_low (real low demand, kept).
 
 Outputs in data/processed/:
-  grid_dev.parquet (or grid_with_test.parquet), audit_files.csv, audit_hours.csv,
-  audit_zones.csv, audit_holidays.csv
+  grid_dev.parquet, audit_files.csv, audit_hours.csv, audit_zones.csv, audit_holidays.csv
+  With --include-test: grid_with_test.parquet and the audits with suffix _with_test.
 """
 import argparse
 import datetime as dt
@@ -168,10 +168,11 @@ def main():
 
     name = "grid_with_test.parquet" if args.include_test else "grid_dev.parquet"
     grid[["year", "zone", "ts", "y", "dst_dup", "suspect_outage"]].to_parquet(os.path.join(OUT, name), index=False)
-    pd.DataFrame(audits).to_csv(os.path.join(OUT, "audit_files.csv"), index=False)
-    hours.to_csv(os.path.join(OUT, "audit_hours.csv"), index=False)
-    zones.to_csv(os.path.join(OUT, "audit_zones.csv"), index=False)
-    hol.to_csv(os.path.join(OUT, "audit_holidays.csv"), index=False)
+    sfx = "_with_test" if args.include_test else ""  # keep the development audits unchanged
+    pd.DataFrame(audits).to_csv(os.path.join(OUT, f"audit_files{sfx}.csv"), index=False)
+    hours.to_csv(os.path.join(OUT, f"audit_hours{sfx}.csv"), index=False)
+    zones.to_csv(os.path.join(OUT, f"audit_zones{sfx}.csv"), index=False)
+    hol.to_csv(os.path.join(OUT, f"audit_holidays{sfx}.csv"), index=False)
 
     # summary
     af = pd.DataFrame(audits)

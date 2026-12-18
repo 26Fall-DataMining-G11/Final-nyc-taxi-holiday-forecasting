@@ -17,15 +17,29 @@ Source: [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-r
 
 ## Reproduce
 
-Requires Python 3 with `pyarrow`, `pandas`, `numpy`, `scipy`.
+Requires Python 3 with `pyarrow`, `pandas`, `numpy`, `scipy`, `scikit-learn`, `lightgbm`, `matplotlib`, `pytest`.
 
 ```bash
-python3 src/01_download.py      # downloads 21 monthly files to data/raw/, writes data/manifest.csv
-python3 src/02_build_grid.py    # builds data/processed/grid_dev.parquet and audit tables (dev years only)
-python3 src/03_check_pilot.py   # reproduces the December 2024 pilot numbers
+python3 src/01_download.py        # downloads 21 monthly files to data/raw/, writes data/manifest.csv
+python3 src/02_build_grid.py      # builds data/processed/grid_dev.parquet and audit tables (dev years only)
+python3 src/03_check_pilot.py     # reproduces the December 2024 pilot numbers
+python3 src/04_baselines.py       # rule baselines, Ridge + R, LightGBM + R (tuning per fold)
+python3 src/05_eda.py             # training-only EDA (2017-2019), figures in reports/
+python3 src/06_ablation.py        # E3 ablation: sets A, B, R, R+F, C, C-F
+python3 src/07_slices.py          # E4 slices
+python3 src/08_importance.py      # permutation importance and TreeSHAP
+python3 src/09_fig_importance.py  # importance figure
+python3 src/10_hsi_smoothing.py   # HSI smoothing robustness (5 / 20 / 50)
+python3 src/11_error_analysis.py  # E6 error analysis
+python3 src/12_final_tuning.py    # parameter selection for the final model (dev data only)
+python3 src/13_final_test.py --dry-run   # rehearsal of the final run on 2024
+python3 -m pytest tests           # leakage and inference tests
 ```
 
-`02_build_grid.py --include-test` adds 2025; it is run only once, after features, parameters, metrics and thresholds are frozen.
+The design is frozen in [`FREEZE.md`](FREEZE.md) (tag `design-freeze`). Only after that,
+`02_build_grid.py --include-test` adds 2025 and `13_final_test.py --final` runs the one-time test.
+Development write-ups are in `reports/` (`ablation_summary.md`, `slices_summary.md`,
+`importance_summary.md`, `hsi_smoothing.md`, `error_analysis.md`, `eda_summary.md`).
 
 ## Outputs in this repository
 

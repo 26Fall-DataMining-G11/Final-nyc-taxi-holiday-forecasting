@@ -1,0 +1,55 @@
+{
+  "mode": "dry_run",
+  "test_year": 2024,
+  "commit": "b9c106723a41494b276b85997b3927383488730f245671a0e1363003ea9654bb",
+  "ridge_alpha": 100.0,
+  "lgbm": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "setB": [
+    "week4_mean",
+    "zone",
+    "lag168",
+    "hour",
+    "lag24",
+    "hol_block",
+    "lag2",
+    "is_xmas",
+    "roll6_mean",
+    "holiday_weekend",
+    "roll6_std",
+    "month"
+  ],
+  "decision": {
+    "christmas_gain_pct": 13.837194611950892,
+    "dec_other_cost_pct": -1.5123847908946109,
+    "thanksgiving_gain_pct": 27.47070565838088,
+    "meets_gain": true,
+    "meets_cost": true,
+    "adopt": true,
+    "top14_diff_pp": 0.43755354502007293,
+    "alt_threshold_2pct": true,
+    "alt_threshold_10pct": true
+  },
+  "inference": {
+    "observed_diff": 1.0549095184021113,
+    "block6": {
+      "ci_lo": 0.5633405970656636,
+      "ci_hi": 1.603084586182694,
+      "p": 9.999000099990002e-05
+    },
+    "block3": {
+      "ci_lo": 0.5991448816743133,
+      "ci_hi": 1.5598078259947503,
+      "p": 0.00019998000199980003
+    },
+    "block12": {
+      "ci_lo": 0.6061873439884211,
+      "ci_hi": 1.5050107884575183,
+      "p": 9.999000099990002e-05
+    }
+  },
+  "runtime_s": 444.6
+}

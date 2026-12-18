@@ -67,9 +67,9 @@ def frame(df, zones):
     return x
 
 
-def fit(tr, zones):
+def fit(tr, zones, params=PARAMS):
     m = lgb.LGBMRegressor(objective="l1", learning_rate=0.05, random_state=SEED, deterministic=True,
-                          force_row_wise=True, n_jobs=-1, verbose=-1, **PARAMS)
+                          force_row_wise=True, n_jobs=-1, verbose=-1, **params)
     m.fit(frame(tr, zones), tr.y, categorical_feature=["zone"])
     return m
 
@@ -101,6 +101,62 @@ def block_bootstrap(d_hourly, rng, n_boot=N_BOOT, block=BLOCK):
     return out
 
 
+def fold_importance(m, te, zones, test_year, n_boot=N_BOOT):
+    """Permutation importance (Christmas CI) and TreeSHAP for one fitted model C and test year.
+    te: the test year's model rows, index 0..n-1. Returns rows, hourly, shap_groups, shap_zones."""
+    targets = [(f, [f]) for f in FEAT_C] + [(f"[group] {g}", fs) for g, fs in GROUPS.items()]
+    rows, hourly, shap_g, shap_z = [], [], [], []
+    x = frame(te, zones)
+    base = predict(m, x)
+    date = te.ts.dt.date
+    per = periods(test_year)
+    masks = {p: date.isin(per[p]).values for p in ("christmas", "thanksgiving", "dec_other")}
+    base_mae = {p: np.abs(base[k] - te.y.values[k]).mean() for p, k in masks.items()}
+    print(f"\nfold -> {test_year}: base MAE christmas {base_mae['christmas']:.3f}", flush=True)
+
+    for name, cols in targets:
+        preds = []
+        for r in range(N_SHUFFLE):
+            perm = np.random.default_rng(SEED + r).permutation(len(te))
+            xp = x.copy()
+            for c in cols:
+                xp[c] = x[c].values[perm]
+            if "zone" in cols:
+                xp["zone"] = pd.Categorical(xp["zone"], categories=zones)
+            preds.append(predict(m, xp))
+        row = {"year": test_year, "target": name, "kind": "group" if name.startswith("[group]") else "feature",
+               "group": name[8:] if name.startswith("[group]") else GROUP_OF[name]}
+        for p, k in masks.items():
+            row[f"imp_{p}"] = np.mean([np.abs(pp[k] - te.y.values[k]).mean() for pp in preds]) - base_mae[p]
+        d = sum(hourly_abs_diff(te, masks["christmas"], pp, base) for pp in preds) / N_SHUFFLE
+        boot = block_bootstrap(d, np.random.default_rng(SEED), n_boot=n_boot)
+        row["ci_lo"], row["ci_hi"] = np.percentile(boot, [2.5, 97.5])
+        row["imp_check"] = d.mean()
+        rows.append(row)
+        hourly.append(pd.DataFrame({"year": test_year, "target": name, "ts": d.index, "d": d.values}))
+        print(f"  {name:32s} xmas {row['imp_christmas']:+.3f} [{row['ci_lo']:+.3f}, {row['ci_hi']:+.3f}]"
+              f"  tg {row['imp_thanksgiving']:+.3f}  dec {row['imp_dec_other']:+.3f}", flush=True)
+
+    # TreeSHAP on Christmas and its paired days
+    sel = masks["christmas"] | date.isin(per["christmas_paired"]).values
+    sub = te[sel].reset_index(drop=True)
+    contrib = m.predict(x[sel], pred_contrib=True)  # last column = expected value
+    cdf = pd.DataFrame(contrib[:, :-1], columns=FEAT_C)
+    gdf = pd.DataFrame({g: cdf[fs].sum(axis=1) for g, fs in GROUPS.items()})
+    gdf["expected"] = contrib[:, -1]
+    gdf["pred_raw"] = contrib.sum(axis=1)
+    gdf["day"] = np.where(sub.ts.dt.date.isin(per["christmas"]).values, "holiday", "paired")
+    gdf["date"] = sub.ts.dt.strftime("%m-%d").values
+    gdf["block"] = (sub.ts.dt.hour // 6 * 6).values
+    gdf["zone"], gdf["y"], gdf["year"] = sub.zone.values, sub.y.values, test_year
+    num = list(GROUPS) + ["expected", "pred_raw", "y"]
+    shap_g.append(gdf.groupby(["year", "day", "block"])[num].mean().reset_index())
+    shap_z.append(gdf[gdf.zone.isin(SHAP_ZONES) & (gdf.day == "holiday")]
+                  .groupby(["year", "zone", "date", "block"])[num].mean().reset_index())
+
+    return rows, hourly, shap_g, shap_z
+
+
 def main():
     t0 = time.time()
     grid = pd.read_parquet(os.path.join(ROOT, "data", "processed", "grid_dev.parquet"))
@@ -108,58 +164,12 @@ def main():
     data = feat[model_rows(feat)].reset_index(drop=True)
     zones = sorted(data.zone.unique())
 
-    targets = [(f, [f]) for f in FEAT_C] + [(f"[group] {g}", fs) for g, fs in GROUPS.items()]
     rows, hourly, shap_g, shap_z = [], [], [], []
     for train_years, test_year in FOLDS:
         tr, te = data[data.year.isin(train_years)], data[data.year == test_year].reset_index(drop=True)
         m = fit(tr, zones)
-        x = frame(te, zones)
-        base = predict(m, x)
-        date = te.ts.dt.date
-        per = periods(test_year)
-        masks = {p: date.isin(per[p]).values for p in ("christmas", "thanksgiving", "dec_other")}
-        base_mae = {p: np.abs(base[k] - te.y.values[k]).mean() for p, k in masks.items()}
-        print(f"\nfold -> {test_year}: base MAE christmas {base_mae['christmas']:.3f}", flush=True)
-
-        for name, cols in targets:
-            preds = []
-            for r in range(N_SHUFFLE):
-                perm = np.random.default_rng(SEED + r).permutation(len(te))
-                xp = x.copy()
-                for c in cols:
-                    xp[c] = x[c].values[perm]
-                if "zone" in cols:
-                    xp["zone"] = pd.Categorical(xp["zone"], categories=zones)
-                preds.append(predict(m, xp))
-            row = {"year": test_year, "target": name, "kind": "group" if name.startswith("[group]") else "feature",
-                   "group": name[8:] if name.startswith("[group]") else GROUP_OF[name]}
-            for p, k in masks.items():
-                row[f"imp_{p}"] = np.mean([np.abs(pp[k] - te.y.values[k]).mean() for pp in preds]) - base_mae[p]
-            d = sum(hourly_abs_diff(te, masks["christmas"], pp, base) for pp in preds) / N_SHUFFLE
-            boot = block_bootstrap(d, np.random.default_rng(SEED))
-            row["ci_lo"], row["ci_hi"] = np.percentile(boot, [2.5, 97.5])
-            row["imp_check"] = d.mean()
-            rows.append(row)
-            hourly.append(pd.DataFrame({"year": test_year, "target": name, "ts": d.index, "d": d.values}))
-            print(f"  {name:32s} xmas {row['imp_christmas']:+.3f} [{row['ci_lo']:+.3f}, {row['ci_hi']:+.3f}]"
-                  f"  tg {row['imp_thanksgiving']:+.3f}  dec {row['imp_dec_other']:+.3f}", flush=True)
-
-        # TreeSHAP on Christmas and its paired days
-        sel = masks["christmas"] | date.isin(per["christmas_paired"]).values
-        sub = te[sel].reset_index(drop=True)
-        contrib = m.predict(x[sel], pred_contrib=True)  # last column = expected value
-        cdf = pd.DataFrame(contrib[:, :-1], columns=FEAT_C)
-        gdf = pd.DataFrame({g: cdf[fs].sum(axis=1) for g, fs in GROUPS.items()})
-        gdf["expected"] = contrib[:, -1]
-        gdf["pred_raw"] = contrib.sum(axis=1)
-        gdf["day"] = np.where(sub.ts.dt.date.isin(per["christmas"]).values, "holiday", "paired")
-        gdf["date"] = sub.ts.dt.strftime("%m-%d").values
-        gdf["block"] = (sub.ts.dt.hour // 6 * 6).values
-        gdf["zone"], gdf["y"], gdf["year"] = sub.zone.values, sub.y.values, test_year
-        num = list(GROUPS) + ["expected", "pred_raw", "y"]
-        shap_g.append(gdf.groupby(["year", "day", "block"])[num].mean().reset_index())
-        shap_z.append(gdf[gdf.zone.isin(SHAP_ZONES) & (gdf.day == "holiday")]
-                      .groupby(["year", "zone", "date", "block"])[num].mean().reset_index())
+        r, h, g, z = fold_importance(m, te, zones, test_year)
+        rows += r; hourly += h; shap_g += g; shap_z += z
 
     imp = pd.DataFrame(rows)
     assert np.allclose(imp.imp_check, imp.imp_christmas, atol=1e-6)

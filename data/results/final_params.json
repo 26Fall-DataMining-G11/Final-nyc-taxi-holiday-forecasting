@@ -1,0 +1,30 @@
+{
+  "train_years": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023,
+    2024
+  ],
+  "inner_fit_years": [
+    2017,
+    2018,
+    2019,
+    2022,
+    2023
+  ],
+  "inner_val_year": 2024,
+  "ridge": {
+    "alpha": 100.0
+  },
+  "lgbm": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "learning_rate": 0.05,
+  "objective": "l1",
+  "seed": 42,
+  "runtime_s": 394.7
+}

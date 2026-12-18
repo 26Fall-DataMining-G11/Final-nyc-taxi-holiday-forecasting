@@ -41,11 +41,8 @@ def volume_tiers(grid, test_year):
                          "year": test_year})
 
 
-def main():
-    pred = pd.read_parquet(os.path.join(RES, "ablation_predictions.parquet"))
-    grid = pd.read_parquet(os.path.join(ROOT, "data", "processed", "grid_dev.parquet"))
-    crz = pd.read_csv(os.path.join(ROOT, "data", "crz_zones.csv"))
-
+def slice_metrics(pred, grid, crz):
+    """pred: year, zone, ts, y and columns R, R+F, C. Returns (per-year slice table, tiers)."""
     tiers = pd.concat([volume_tiers(grid, y) for y in sorted(pred.year.unique())])
     pred = pred.merge(tiers[["year", "zone", "tier"]], on=["year", "zone"], how="left")
     pred = pred.merge(crz[["zone", "crz"]], on="zone", how="left")
@@ -84,6 +81,14 @@ def main():
     per_year["d_C_R"] = per_year.MAE_C - per_year.MAE_R
     per_year["pct_C_R"] = 100 * per_year.d_C_R / per_year.MAE_R
     per_year["d_F_R"] = per_year["MAE_R+F"] - per_year.MAE_R
+    return per_year, tiers
+
+
+def main():
+    pred = pd.read_parquet(os.path.join(RES, "ablation_predictions.parquet"))
+    grid = pd.read_parquet(os.path.join(ROOT, "data", "processed", "grid_dev.parquet"))
+    crz = pd.read_csv(os.path.join(ROOT, "data", "crz_zones.csv"))
+    per_year, tiers = slice_metrics(pred, grid, crz)
 
     key = ["period", "slice", "level"]
     summ = per_year.groupby(key, sort=False).agg(

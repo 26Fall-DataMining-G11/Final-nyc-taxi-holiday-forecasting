@@ -1,0 +1,163 @@
+mode dry run: test year 2024; commit b9c106723a41; ridge alpha 100.0; lgbm {'num_leaves': 63, 'min_child_samples': 200, 'n_estimators': 1000}
+train rows 500,595 (years [np.int64(2017), np.int64(2018), np.int64(2019), np.int64(2022), np.int64(2023)]); test rows 100,119
+  fitted A (8 features)
+  fitted B (12 features)
+  fitted R (12 features)
+  fitted R+F (21 features)
+  fitted C (23 features)
+  fitted C-F (14 features)
+
+== christmas ==
+   method    MAE    WAPE   bias  top14_cov  top14_oracle
+zone_mean 76.275 212.668 75.860     50.108        57.473
+   lag168 40.855 113.911 39.018     53.225        57.473
+     lag2 13.863  38.652  0.471     51.613        57.473
+  ridge_R 16.955  47.274  6.801     49.318        57.473
+   lgbm_R  7.624  21.256  1.073     54.348        57.473
+        A  7.214  20.114  0.346     54.407        57.473
+        B  6.647  18.533  1.078     54.931        57.473
+      R+F  6.824  19.027  1.082     54.881        57.473
+        C  6.569  18.315  0.551     54.785        57.473
+      C-F  6.672  18.604 -0.105     55.081        57.473
+
+== thanksgiving ==
+   method    MAE    WAPE   bias  top14_cov  top14_oracle
+zone_mean 70.337 164.209 68.892     49.973        59.477
+   lag168 42.483  99.180 39.106     54.913        59.477
+     lag2 15.887  37.091 -0.328     53.978        59.477
+  ridge_R 19.319  45.103  8.946     55.295        59.477
+   lgbm_R 11.462  26.759  0.846     56.552        59.477
+        A 13.721  32.032  6.228     56.780        59.477
+        B  8.382  19.570  0.535     57.422        59.477
+      R+F  8.436  19.695 -0.438     57.299        59.477
+        C  8.313  19.408  0.010     57.516        59.477
+      C-F  9.092  21.225  0.109     57.393        59.477
+
+== dec_other ==
+   method    MAE   WAPE   bias  top14_cov  top14_oracle
+zone_mean 58.626 89.832 46.464     50.184        58.812
+   lag168 19.359 29.664  0.191     56.409        58.812
+     lag2 24.694 37.838 -0.056     54.023        58.812
+  ridge_R 14.080 21.575  0.604     55.723        58.812
+   lgbm_R  9.054 13.873 -1.101     57.632        58.812
+        A  9.509 14.571 -1.402     57.500        58.812
+        B 10.289 15.766 -2.008     57.572        58.812
+      R+F  8.933 13.688 -1.016     57.696        58.812
+        C  8.917 13.663 -0.988     57.691        58.812
+      C-F  8.998 13.788 -1.007     57.656        58.812
+
+Christmas: lgbm_R - C = +1.055 trips/zone/hour; 6h-block 95% CI [+0.563, +1.603], p = 0.0001
+decision: gain 13.84% (need >= 5.0), other-December cost -1.51% (max 2.0) -> ADOPT
+
+cross-year (positive = C better)
+period  christmas  dec_other  thanksgiving
+year                                      
+2022          3.2       -1.6          26.8
+2023          9.7       -0.8          16.2
+2024         13.8        1.5          27.5
+
+Christmas slices (pct_C_R negative = C better)
+ slice level    n  MAE_R  MAE_C  pct_C_R
+   all   all 3312   7.62   6.57   -13.84
+   day  day1 1656   7.87   7.32    -6.95
+   day  day2 1656   7.38   5.81   -21.19
+ block 00-06  828   3.03   2.98    -1.45
+ block 06-12  828   5.99   5.05   -15.82
+ block 12-18  828  11.60   9.85   -15.10
+ block 18-24  828   9.87   8.40   -14.95
+volume  high 1104  15.20  12.78   -15.91
+volume   low 1104   1.50   1.39    -7.40
+volume   mid 1104   6.17   5.54   -10.29
+   crz    in 1824   8.85   7.78   -12.08
+   crz   out 1296   7.02   5.83   -16.97
+
+three largest C errors
+                 ts  zone                         name   y      C     e_C  lgbm_R  lag2  lag168   hsi  hsi_years
+2024-12-25 14:00:00   186 Penn Station/Madison Sq West 252 125.55 -126.45  131.60 122.0   200.0 -0.26          5
+2024-12-24 14:00:00   237        Upper East Side South 304 421.05  117.05  416.21 350.0   601.0 -0.24          5
+2024-12-25 15:00:00   186 Penn Station/Madison Sq West 218 102.29 -115.71   97.92  99.0   169.0 -0.26          5
+
+fold -> 2024: base MAE christmas 6.569
+  zone                             xmas +0.514 [+0.373, +0.650]  tg +1.769  dec +0.718
+  month                            xmas +0.253 [+0.129, +0.385]  tg -0.066  dec +0.528
+  day                              xmas +5.559 [+3.343, +7.665]  tg +3.163  dec +1.920
+  dow                              xmas +0.033 [-0.021, +0.096]  tg +0.174  dec +0.705
+  hour                             xmas +1.510 [+1.006, +1.984]  tg +2.481  dec +1.405
+  lag2                             xmas +4.010 [+3.310, +4.698]  tg +4.878  dec +3.620
+  lag24                            xmas +6.554 [+3.601, +9.330]  tg +5.598  dec +10.779
+  lag168                           xmas +0.074 [-0.153, +0.272]  tg +0.394  dec +1.702
+  roll6_mean                       xmas +0.210 [+0.136, +0.288]  tg +0.185  dec +0.168
+  roll6_std                        xmas +0.061 [-0.068, +0.163]  tg +0.177  dec +0.073
+  week4_mean                       xmas +21.134 [+15.031, +27.241]  tg +24.482  dec +50.103
+  recent_vs_lastweek               xmas +2.328 [+1.236, +3.338]  tg +2.176  dec +1.953
+  is_xmas_eve                      xmas +0.043 [-0.006, +0.109]  tg -0.000  dec +0.002
+  is_xmas                          xmas +0.134 [+0.065, +0.225]  tg +0.001  dec +0.010
+  is_tg                            xmas -0.002 [-0.007, +0.003]  tg +0.249  dec +0.007
+  is_tg_next                       xmas -0.000 [-0.001, +0.001]  tg +0.045  dec +0.000
+  days_to_holiday                  xmas +0.489 [+0.296, +0.668]  tg +0.577  dec +0.349
+  pre_holiday_weekend              xmas +0.000 [-0.001, +0.002]  tg +0.001  dec -0.003
+  hol_block                        xmas +2.032 [+1.058, +2.927]  tg +1.844  dec +0.051
+  holiday_weekend                  xmas +0.000 [+0.000, +0.000]  tg +0.000  dec +0.000
+  holiday_eve_night                xmas -0.056 [-0.161, +0.012]  tg +0.049  dec +0.020
+  hsi                              xmas +0.921 [+0.556, +1.290]  tg +1.079  dec +0.175
+  hsi_years                        xmas +0.041 [+0.011, +0.071]  tg +0.006  dec +0.001
+  [group] base calendar            xmas +6.146 [+4.015, +8.393]  tg +6.381  dec +3.268
+  [group] recent volume            xmas +5.746 [+4.468, +6.872]  tg +6.162  dec +5.985
+  [group] daily/weekly cycle       xmas +36.755 [+31.084, +42.685]  tg +37.825  dec +69.025
+  [group] holiday calendar (F)     xmas +3.326 [+1.857, +4.701]  tg +4.504  dec +0.476
+  [group] HSI (S)                  xmas +0.956 [+0.585, +1.353]  tg +0.908  dec +0.175
+{
+  "mode": "dry_run",
+  "test_year": 2024,
+  "commit": "b9c106723a41494b276b85997b3927383488730f245671a0e1363003ea9654bb",
+  "ridge_alpha": 100.0,
+  "lgbm": {
+    "num_leaves": 63,
+    "min_child_samples": 200,
+    "n_estimators": 1000
+  },
+  "setB": [
+    "week4_mean",
+    "zone",
+    "lag168",
+    "hour",
+    "lag24",
+    "hol_block",
+    "lag2",
+    "is_xmas",
+    "roll6_mean",
+    "holiday_weekend",
+    "roll6_std",
+    "month"
+  ],
+  "decision": {
+    "christmas_gain_pct": 13.837194611950892,
+    "dec_other_cost_pct": -1.5123847908946109,
+    "thanksgiving_gain_pct": 27.47070565838088,
+    "meets_gain": true,
+    "meets_cost": true,
+    "adopt": true,
+    "top14_diff_pp": 0.43755354502007293,
+    "alt_threshold_2pct": true,
+    "alt_threshold_10pct": true
+  },
+  "inference": {
+    "observed_diff": 1.0549095184021113,
+    "block6": {
+      "ci_lo": 0.5633405970656636,
+      "ci_hi": 1.603084586182694,
+      "p": 9.999000099990002e-05
+    },
+    "block3": {
+      "ci_lo": 0.5991448816743133,
+      "ci_hi": 1.5598078259947503,
+      "p": 0.00019998000199980003
+    },
+    "block12": {
+      "ci_lo": 0.6061873439884211,
+      "ci_hi": 1.5050107884575183,
+      "p": 9.999000099990002e-05
+    }
+  },
+  "runtime_s": 444.6
+}
