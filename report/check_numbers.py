@@ -1,0 +1,46 @@
+"""Check the numbers typed in body.tex against the saved result files."""
+import os, re
+import numpy as np, pandas as pd
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); D = R + "/data/results/"
+tex = open(R + "/report/body.tex").read()
+bad = 0
+def chk(name, want, where=tex):
+    global bad
+    ok = want in where
+    bad += not ok
+    if not ok: print("MISSING", name, want)
+sg = lambda v, n=2: ("$-$" if round(v, n) < 0 else "+") + f"{abs(v):.{n}f}"
+f = pd.read_csv(D + "final/metrics.csv").set_index(["method", "period"])
+dv = pd.concat([pd.read_csv(D + "dev_metrics.csv"), pd.read_csv(D + "ablation_metrics.csv")])
+g = dv.groupby(["method", "period"]).MAE.agg(["mean", "std"])
+rows = {"zone_mean": "Zone mean", "lag168": r"\feat{lag168} &", "lag2": r"\feat{lag2} &", "ridge_R": "Ridge, R", "lgbm_R": r"\lgr{} (12)",
+        "A": "A: raw", "B": "B: top", "R+F": "R+F (21)", "C-F": "R+S (14)", "C": r"\textbf{C: R+F+S"}
+main = tex[tex.index("Three folds, MAE"):tex.index(r"\label{tab:main}")]
+for m, lab in rows.items():
+    line = [l for l in main.split("\n") if l.startswith(lab)][0]
+    cells = [re.sub(r"\\textbf\{([^}]*)\}", r"\1", c).strip(" \\") for c in line.split("&")[1:]]
+    want = [f"{g.loc[(m,p),'mean']:.2f}\\sd{{{g.loc[(m,p),'std']:.2f}}}" for p in ("christmas", "dec_other", "thanksgiving")]
+    c = f.loc[(m, "christmas")]
+    want += [f"{c.MAE:.2f}", f"{c.WAPE:.1f}", sg(c.bias), f"{c.top14_cov:.1f}", f"{f.loc[(m,'dec_other')].MAE:.2f}", f"{f.loc[(m,'thanksgiving')].MAE:.2f}"]
+    for a, b in zip(cells, want):
+        if a != b: bad += 1; print("DIFF", m, a, b)
+cy = pd.read_csv(D + "final/cross_year.csv").pivot(index="year", columns="period", values="pct")
+for y, r in cy.iterrows():
+    lab = f"{y} (test)" if y == 2025 else str(y)
+    chk(f"year {y}", f"{lab} & {sg(r.christmas,1)} & {sg(r.thanksgiving,1)} & {sg(r.dec_other,1)}")
+im = pd.read_csv(D + "final/importance.csv")
+for k in ["daily/weekly cycle", "holiday calendar (F)", "HSI (S)"]:
+    r = im[(im.kind == "group") & (im.group == k)].iloc[0]; n = 1 if r.imp_christmas > 10 else 2
+    chk(k, f"{r.imp_christmas:.{n}f}"); chk(k, f"[{r.ci_lo:.{n}f}, {r.ci_hi:.{n}f}]")
+for k in ["hol_block", "days_to_holiday", "is_xmas", "lag168"]:
+    chk(k, f"{im[(im.kind=='feature') & (im.target==k)].imp_christmas.iloc[0]:.2f}")
+s = pd.read_csv(D + "final/slices.csv"); s = s[s.period == "christmas"].set_index(["slice", "level"])
+for k in [("day","day1"),("day","day2"),("block","12-18"),("volume","high"),("crz","in"),("crz","out")]:
+    chk(str(k), f"{-s.loc[k].pct_C_R:.1f}\\%")
+chk("block", f"{s.loc[('block','12-18')].MAE_R:.2f} to {s.loc[('block','12-18')].MAE_C:.2f}")
+e = pd.read_csv(R + "/report/extra_checks.csv")
+print(e.to_string())
+ta = pd.read_parquet(R + "/data/processed/grid_with_test.parquet", columns=["year", "y"]).groupby("year").y
+for y, v in ta:
+    chk(f"data {y}", f"{v.sum()/1e6:.2f} & {v.mean():.1f} & {100*(v==0).mean():.1f}\\%")
+print("PROBLEMS:", bad)

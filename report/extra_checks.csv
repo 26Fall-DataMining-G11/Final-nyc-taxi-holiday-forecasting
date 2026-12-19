@@ -1,0 +1,12 @@
+check,value,lo,hi
+"Christmas MAE, A minus C",0.9608,0.4654,1.5006
+"Christmas MAE, B minus C",0.0532,-0.1463,0.2974
+"Christmas MAE, R+F minus C",0.1382,-0.1041,0.4579
+"Christmas MAE, C-F minus C",0.0018,-0.1748,0.1734
+"other-Dec cost of C, % of lgbm_R (day bootstrap)",2.0922,1.2153,2.9926
+"other-Dec cost of R+F, % of lgbm_R (day bootstrap)",0.2279,-0.6345,1.1279
+"other-Dec cost of C-F, % of lgbm_R (day bootstrap)",0.0743,-0.346,0.5266
+"whole December MAE, lgbm_R",9.4097,,
+"whole December MAE, C",9.5434,,
+"whole December MAE, switch C/lgbm_R",9.3575,,
+"3-fold Christmas R minus C: mean, sd, paired t p",0.6578,0.3854,0.0979
