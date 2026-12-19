@@ -1,0 +1,484 @@
+year,zone,zone_name,total,zero_share,longest_zero_run_h
+2017,4,Alphabet City,66823,0.0,0
+2017,12,Battery Park,12574,0.2219,11
+2017,13,Battery Park City,253668,0.0018,1
+2017,24,Bloomingdale,83701,0.0,0
+2017,41,Central Harlem,96061,0.0005,1
+2017,42,Central Harlem North,40594,0.0005,1
+2017,43,Central Park,417955,0.0005,1
+2017,45,Chinatown,65788,0.0045,1
+2017,48,Clinton East,887990,0.0,0
+2017,50,Clinton West,259643,0.0,0
+2017,68,East Chelsea,675253,0.0,0
+2017,74,East Harlem North,99481,0.0,0
+2017,75,East Harlem South,185197,0.0,0
+2017,79,East Village,803018,0.0,0
+2017,87,Financial District North,213682,0.0005,1
+2017,88,Financial District South,109984,0.0005,1
+2017,90,Flatiron,518324,0.0,0
+2017,100,Garment District,583446,0.0,0
+2017,103,Governor's Island/Ellis Island/Liberty Island,1,0.9995,1958
+2017,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2017,105,Governor's Island/Ellis Island/Liberty Island,43,0.9832,250
+2017,107,Gramercy,677054,0.0,0
+2017,113,Greenwich Village North,467830,0.0,0
+2017,114,Greenwich Village South,396937,0.0,0
+2017,116,Hamilton Heights,30527,0.0009,1
+2017,120,Highbridge Park,125,0.9447,113
+2017,125,Hudson Sq,160921,0.0005,1
+2017,127,Inwood,2416,0.4307,11
+2017,128,Inwood Hill Park,149,0.9375,86
+2017,137,Kips Bay,345083,0.0,0
+2017,140,Lenox Hill East,478369,0.0,0
+2017,141,Lenox Hill West,663356,0.0,0
+2017,142,Lincoln Square East,896408,0.0,0
+2017,143,Lincoln Square West,316816,0.0005,1
+2017,144,Little Italy/NoLiTa,311230,0.0,0
+2017,148,Lower East Side,399516,0.0,0
+2017,151,Manhattan Valley,248772,0.0,0
+2017,152,Manhattanville,25856,0.0068,2
+2017,153,Marble Hill,254,0.8927,61
+2017,158,Meatpacking/West Village West,299792,0.0,0
+2017,161,Midtown Center,1089680,0.0,0
+2017,162,Midtown East,973772,0.0,0
+2017,163,Midtown North,796574,0.0,0
+2017,164,Midtown South,686720,0.0,0
+2017,166,Morningside Heights,143541,0.0,0
+2017,170,Murray Hill,887180,0.0,0
+2017,186,Penn Station/Madison Sq West,995053,0.0,0
+2017,194,Randalls Island,1417,0.6277,21
+2017,202,Roosevelt Island,1259,0.6033,17
+2017,209,Seaport,54421,0.0122,2
+2017,211,SoHo,234990,0.0005,1
+2017,224,Stuy Town/Peter Cooper Village,73912,0.0063,2
+2017,229,Sutton Place/Turtle Bay North,534796,0.0,0
+2017,230,Times Sq/Theatre District,970304,0.0,0
+2017,231,TriBeCa/Civic Center,494133,0.0,0
+2017,232,Two Bridges/Seward Park,49880,0.0018,1
+2017,233,UN/Turtle Bay South,361804,0.0,0
+2017,234,Union Sq,909457,0.0,0
+2017,236,Upper East Side North,1084647,0.0,0
+2017,237,Upper East Side South,1204969,0.0,0
+2017,238,Upper West Side North,554892,0.0,0
+2017,239,Upper West Side South,748950,0.0,0
+2017,243,Washington Heights North,5178,0.1757,7
+2017,244,Washington Heights South,26160,0.0059,1
+2017,246,West Chelsea/Hudson Yards,379023,0.0,0
+2017,249,West Village,576897,0.0,0
+2017,261,World Trade Center,178519,0.0014,1
+2017,262,Yorkville East,342473,0.0,0
+2017,263,Yorkville West,516929,0.0,0
+2018,4,Alphabet City,48683,0.0023,1
+2018,12,Battery Park,9482,0.2649,11
+2018,13,Battery Park City,214909,0.0041,2
+2018,24,Bloomingdale,74171,0.0009,1
+2018,41,Central Harlem,94286,0.0,0
+2018,42,Central Harlem North,41753,0.0005,1
+2018,43,Central Park,389334,0.0023,2
+2018,45,Chinatown,52094,0.014,2
+2018,48,Clinton East,796631,0.0,0
+2018,50,Clinton West,226566,0.0,0
+2018,68,East Chelsea,579671,0.0,0
+2018,74,East Harlem North,97066,0.0,0
+2018,75,East Harlem South,182538,0.0,0
+2018,79,East Village,667201,0.0,0
+2018,87,Financial District North,179845,0.0,0
+2018,88,Financial District South,95424,0.0005,1
+2018,90,Flatiron,438535,0.0,0
+2018,100,Garment District,499287,0.0,0
+2018,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2018,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2018,105,Governor's Island/Ellis Island/Liberty Island,32,0.9869,324
+2018,107,Gramercy,596189,0.0,0
+2018,113,Greenwich Village North,386404,0.0,0
+2018,114,Greenwich Village South,320000,0.0,0
+2018,116,Hamilton Heights,27986,0.0041,1
+2018,120,Highbridge Park,133,0.9443,96
+2018,125,Hudson Sq,136604,0.0005,1
+2018,127,Inwood,2256,0.4293,12
+2018,128,Inwood Hill Park,211,0.9167,65
+2018,137,Kips Bay,305867,0.0,0
+2018,140,Lenox Hill East,440554,0.0,0
+2018,141,Lenox Hill West,616490,0.0,0
+2018,142,Lincoln Square East,803339,0.0,0
+2018,143,Lincoln Square West,305848,0.0005,1
+2018,144,Little Italy/NoLiTa,244440,0.0,0
+2018,148,Lower East Side,314876,0.0,0
+2018,151,Manhattan Valley,225912,0.0,0
+2018,152,Manhattanville,23743,0.0113,2
+2018,153,Marble Hill,579,0.7921,40
+2018,158,Meatpacking/West Village West,235648,0.0005,1
+2018,161,Midtown Center,937411,0.0,0
+2018,162,Midtown East,863084,0.0,0
+2018,163,Midtown North,664038,0.0,0
+2018,164,Midtown South,589454,0.0,0
+2018,166,Morningside Heights,135544,0.0,0
+2018,170,Murray Hill,767842,0.0,0
+2018,186,Penn Station/Madison Sq West,846840,0.0,0
+2018,194,Randalls Island,1278,0.606,19
+2018,202,Roosevelt Island,1164,0.6123,19
+2018,209,Seaport,54472,0.0077,2
+2018,211,SoHo,190618,0.0,0
+2018,224,Stuy Town/Peter Cooper Village,53429,0.0145,2
+2018,229,Sutton Place/Turtle Bay North,473893,0.0,0
+2018,230,Times Sq/Theatre District,829439,0.0,0
+2018,231,TriBeCa/Civic Center,422709,0.0,0
+2018,232,Two Bridges/Seward Park,40357,0.0027,1
+2018,233,UN/Turtle Bay South,314419,0.0,0
+2018,234,Union Sq,751393,0.0,0
+2018,236,Upper East Side North,1029739,0.0,0
+2018,237,Upper East Side South,1117865,0.0,0
+2018,238,Upper West Side North,514047,0.0,0
+2018,239,Upper West Side South,678139,0.0,0
+2018,243,Washington Heights North,4763,0.1993,6
+2018,244,Washington Heights South,24793,0.0149,2
+2018,246,West Chelsea/Hudson Yards,326624,0.0,0
+2018,249,West Village,492174,0.0,0
+2018,261,World Trade Center,147046,0.0018,1
+2018,262,Yorkville East,308957,0.0,0
+2018,263,Yorkville West,486652,0.0,0
+2019,4,Alphabet City,34072,0.0131,2
+2019,12,Battery Park,8165,0.3274,13
+2019,13,Battery Park City,173461,0.0077,2
+2019,24,Bloomingdale,62037,0.0059,2
+2019,41,Central Harlem,76838,0.0,0
+2019,42,Central Harlem North,31934,0.0027,2
+2019,43,Central Park,340255,0.0072,2
+2019,45,Chinatown,37713,0.0276,4
+2019,48,Clinton East,656018,0.0,0
+2019,50,Clinton West,178005,0.0005,1
+2019,68,East Chelsea,502082,0.0,0
+2019,74,East Harlem North,76676,0.0,0
+2019,75,East Harlem South,153718,0.0,0
+2019,79,East Village,538139,0.0,0
+2019,87,Financial District North,140367,0.0009,1
+2019,88,Financial District South,75124,0.0072,1
+2019,90,Flatiron,355435,0.0,0
+2019,100,Garment District,404488,0.0,0
+2019,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2019,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2019,105,Governor's Island/Ellis Island/Liberty Island,22,0.9909,589
+2019,107,Gramercy,466511,0.0,0
+2019,113,Greenwich Village North,319050,0.0,0
+2019,114,Greenwich Village South,266613,0.0,0
+2019,116,Hamilton Heights,22837,0.0091,2
+2019,120,Highbridge Park,109,0.9538,107
+2019,125,Hudson Sq,109007,0.0036,2
+2019,127,Inwood,1985,0.4547,10
+2019,128,Inwood Hill Park,171,0.9253,71
+2019,137,Kips Bay,234305,0.0,0
+2019,140,Lenox Hill East,372297,0.0005,1
+2019,141,Lenox Hill West,497885,0.0,0
+2019,142,Lincoln Square East,670337,0.0,0
+2019,143,Lincoln Square West,250356,0.0041,1
+2019,144,Little Italy/NoLiTa,203878,0.0014,1
+2019,148,Lower East Side,256415,0.0,0
+2019,151,Manhattan Valley,185631,0.0005,1
+2019,152,Manhattanville,19603,0.0263,3
+2019,153,Marble Hill,295,0.8786,42
+2019,158,Meatpacking/West Village West,202516,0.0005,1
+2019,161,Midtown Center,859674,0.0,0
+2019,162,Midtown East,747571,0.0,0
+2019,163,Midtown North,590288,0.0,0
+2019,164,Midtown South,482404,0.0,0
+2019,166,Morningside Heights,115243,0.0009,1
+2019,170,Murray Hill,620094,0.0,0
+2019,186,Penn Station/Madison Sq West,756824,0.0,0
+2019,194,Randalls Island,1456,0.5747,13
+2019,202,Roosevelt Island,854,0.6988,17
+2019,209,Seaport,43579,0.0172,2
+2019,211,SoHo,164705,0.0045,2
+2019,224,Stuy Town/Peter Cooper Village,39291,0.0312,4
+2019,229,Sutton Place/Turtle Bay North,400608,0.0,0
+2019,230,Times Sq/Theatre District,726957,0.0,0
+2019,231,TriBeCa/Civic Center,337564,0.0,0
+2019,232,Two Bridges/Seward Park,27177,0.0127,1
+2019,233,UN/Turtle Bay South,264256,0.0,0
+2019,234,Union Sq,605886,0.0,0
+2019,236,Upper East Side North,870805,0.0,0
+2019,237,Upper East Side South,979860,0.0,0
+2019,238,Upper West Side North,425814,0.0,0
+2019,239,Upper West Side South,565139,0.0,0
+2019,243,Washington Heights North,3699,0.2518,7
+2019,244,Washington Heights South,21439,0.019,2
+2019,246,West Chelsea/Hudson Yards,345656,0.0,0
+2019,249,West Village,404430,0.0,0
+2019,261,World Trade Center,126110,0.0059,1
+2019,262,Yorkville East,265580,0.0018,1
+2019,263,Yorkville West,389707,0.0,0
+2022,4,Alphabet City,12964,0.1051,7
+2022,12,Battery Park,3842,0.5095,17
+2022,13,Battery Park City,58855,0.0951,6
+2022,24,Bloomingdale,31384,0.0661,4
+2022,41,Central Harlem,28201,0.0349,3
+2022,42,Central Harlem North,9677,0.0793,3
+2022,43,Central Park,175360,0.0308,3
+2022,45,Chinatown,13600,0.1372,8
+2022,48,Clinton East,294240,0.0,0
+2022,50,Clinton West,74737,0.005,2
+2022,68,East Chelsea,251748,0.0,0
+2022,74,East Harlem North,25630,0.038,3
+2022,75,East Harlem South,65880,0.0113,2
+2022,79,East Village,259381,0.0,0
+2022,87,Financial District North,59599,0.0177,3
+2022,88,Financial District South,26992,0.0765,6
+2022,90,Flatiron,166313,0.0,0
+2022,100,Garment District,160235,0.0,0
+2022,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2022,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2022,105,Governor's Island/Ellis Island/Liberty Island,4,0.9982,1174
+2022,107,Gramercy,240214,0.0005,1
+2022,113,Greenwich Village North,134953,0.0054,2
+2022,114,Greenwich Village South,122548,0.0045,2
+2022,116,Hamilton Heights,9228,0.0947,4
+2022,120,Highbridge Park,55,0.9755,210
+2022,125,Hudson Sq,50384,0.0172,3
+2022,127,Inwood,647,0.7613,26
+2022,128,Inwood Hill Park,61,0.9733,141
+2022,137,Kips Bay,121541,0.0009,1
+2022,140,Lenox Hill East,205461,0.0009,1
+2022,141,Lenox Hill West,267833,0.0,0
+2022,142,Lincoln Square East,360485,0.0009,1
+2022,143,Lincoln Square West,121773,0.0217,2
+2022,144,Little Italy/NoLiTa,82559,0.0308,4
+2022,148,Lower East Side,101035,0.0032,1
+2022,151,Manhattan Valley,92968,0.0217,2
+2022,152,Manhattanville,8188,0.1341,6
+2022,153,Marble Hill,94,0.9588,114
+2022,158,Meatpacking/West Village West,79391,0.019,3
+2022,161,Midtown Center,411303,0.0,0
+2022,162,Midtown East,341681,0.0005,1
+2022,163,Midtown North,290416,0.0005,1
+2022,164,Midtown South,234812,0.0,0
+2022,166,Morningside Heights,55535,0.0281,3
+2022,170,Murray Hill,299135,0.0005,1
+2022,186,Penn Station/Madison Sq West,328015,0.0,0
+2022,194,Randalls Island,508,0.8098,33
+2022,202,Roosevelt Island,452,0.8274,40
+2022,209,Seaport,18789,0.0983,5
+2022,211,SoHo,74420,0.0267,4
+2022,224,Stuy Town/Peter Cooper Village,15075,0.0747,5
+2022,229,Sutton Place/Turtle Bay North,216338,0.0009,1
+2022,230,Times Sq/Theatre District,315338,0.0,0
+2022,231,TriBeCa/Civic Center,142191,0.0068,3
+2022,232,Two Bridges/Seward Park,13234,0.0784,5
+2022,233,UN/Turtle Bay South,132359,0.0027,2
+2022,234,Union Sq,266797,0.0018,1
+2022,236,Upper East Side North,447002,0.0082,1
+2022,237,Upper East Side South,503162,0.0054,1
+2022,238,Upper West Side North,215020,0.0054,2
+2022,239,Upper West Side South,300555,0.0023,1
+2022,243,Washington Heights North,1602,0.5204,14
+2022,244,Washington Heights South,7746,0.1345,6
+2022,246,West Chelsea/Hudson Yards,154776,0.0109,2
+2022,249,West Village,209288,0.0,0
+2022,261,World Trade Center,54065,0.0385,4
+2022,262,Yorkville East,140648,0.0136,2
+2022,263,Yorkville West,220292,0.0,0
+2023,4,Alphabet City,13289,0.1372,8
+2023,12,Battery Park,3929,0.5145,16
+2023,13,Battery Park City,58407,0.111,7
+2023,24,Bloomingdale,24702,0.0716,5
+2023,41,Central Harlem,22925,0.0521,3
+2023,42,Central Harlem North,8913,0.1155,5
+2023,43,Central Park,177367,0.0503,4
+2023,45,Chinatown,14274,0.1327,7
+2023,48,Clinton East,265102,0.0,0
+2023,50,Clinton West,64410,0.01,2
+2023,68,East Chelsea,276822,0.0,0
+2023,74,East Harlem North,20426,0.0417,4
+2023,75,East Harlem South,57405,0.0217,3
+2023,79,East Village,238280,0.0,0
+2023,87,Financial District North,52779,0.0303,4
+2023,88,Financial District South,28911,0.101,5
+2023,90,Flatiron,165030,0.0005,1
+2023,100,Garment District,163664,0.0,0
+2023,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2023,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2023,105,Governor's Island/Ellis Island/Liberty Island,3,0.9986,895
+2023,107,Gramercy,213713,0.0005,1
+2023,113,Greenwich Village North,147580,0.0091,1
+2023,114,Greenwich Village South,141243,0.0072,3
+2023,116,Hamilton Heights,6858,0.1535,8
+2023,120,Highbridge Park,43,0.9819,190
+2023,125,Hudson Sq,50603,0.0213,2
+2023,127,Inwood,694,0.7514,25
+2023,128,Inwood Hill Park,77,0.9669,107
+2023,137,Kips Bay,104522,0.0009,1
+2023,140,Lenox Hill East,196823,0.0018,1
+2023,141,Lenox Hill West,238345,0.0,0
+2023,142,Lincoln Square East,351751,0.0032,1
+2023,143,Lincoln Square West,110938,0.0294,3
+2023,144,Little Italy/NoLiTa,96815,0.0276,3
+2023,148,Lower East Side,105916,0.005,1
+2023,151,Manhattan Valley,79696,0.0308,3
+2023,152,Manhattanville,5747,0.2224,9
+2023,153,Marble Hill,111,0.9529,111
+2023,158,Meatpacking/West Village West,92517,0.0186,3
+2023,161,Midtown Center,477403,0.0005,1
+2023,162,Midtown East,364194,0.0009,1
+2023,163,Midtown North,307836,0.0,0
+2023,164,Midtown South,239939,0.0,0
+2023,166,Morningside Heights,44927,0.0403,4
+2023,170,Murray Hill,294747,0.0005,1
+2023,186,Penn Station/Madison Sq West,339280,0.0,0
+2023,194,Randalls Island,364,0.8591,39
+2023,202,Roosevelt Island,560,0.7903,34
+2023,209,Seaport,19971,0.1078,7
+2023,211,SoHo,79824,0.0208,3
+2023,224,Stuy Town/Peter Cooper Village,12838,0.0992,7
+2023,229,Sutton Place/Turtle Bay North,189460,0.0005,1
+2023,230,Times Sq/Theatre District,340878,0.0032,7
+2023,231,TriBeCa/Civic Center,136019,0.0118,3
+2023,232,Two Bridges/Seward Park,13529,0.1014,5
+2023,233,UN/Turtle Bay South,121116,0.0045,1
+2023,234,Union Sq,274275,0.0027,2
+2023,236,Upper East Side North,449525,0.0127,2
+2023,237,Upper East Side South,500996,0.0041,1
+2023,238,Upper West Side North,200536,0.0082,2
+2023,239,Upper West Side South,290506,0.0072,2
+2023,243,Washington Heights North,1576,0.5439,13
+2023,244,Washington Heights South,5939,0.2178,8
+2023,246,West Chelsea/Hudson Yards,179448,0.014,2
+2023,249,West Village,233798,0.0,0
+2023,261,World Trade Center,55264,0.0367,4
+2023,262,Yorkville East,140460,0.0186,2
+2023,263,Yorkville West,191980,0.0,0
+2024,4,Alphabet City,19469,0.0602,6
+2024,12,Battery Park,4042,0.5091,15
+2024,13,Battery Park City,67149,0.0956,6
+2024,24,Bloomingdale,28012,0.0625,4
+2024,41,Central Harlem,32843,0.0412,3
+2024,42,Central Harlem North,16096,0.0697,4
+2024,43,Central Park,179650,0.048,3
+2024,45,Chinatown,17884,0.1187,5
+2024,48,Clinton East,277712,0.0,0
+2024,50,Clinton West,64940,0.0122,2
+2024,68,East Chelsea,296376,0.0005,1
+2024,74,East Harlem North,27734,0.038,3
+2024,75,East Harlem South,70264,0.0172,2
+2024,79,East Village,249208,0.0,0
+2024,87,Financial District North,62792,0.0317,4
+2024,88,Financial District South,33474,0.0983,5
+2024,90,Flatiron,174292,0.0,0
+2024,100,Garment District,164982,0.0,0
+2024,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2024,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2024,105,Governor's Island/Ellis Island/Liberty Island,1,0.9995,1642
+2024,107,Gramercy,222583,0.0005,1
+2024,113,Greenwich Village North,159820,0.0063,2
+2024,114,Greenwich Village South,164373,0.0054,1
+2024,116,Hamilton Heights,10621,0.1119,5
+2024,120,Highbridge Park,76,0.9674,131
+2024,125,Hudson Sq,56258,0.0226,3
+2024,127,Inwood,1231,0.6155,17
+2024,128,Inwood Hill Park,111,0.9534,119
+2024,137,Kips Bay,113025,0.0009,1
+2024,140,Lenox Hill East,214923,0.0014,1
+2024,141,Lenox Hill West,252857,0.0005,1
+2024,142,Lincoln Square East,371873,0.0009,1
+2024,143,Lincoln Square West,123743,0.0272,3
+2024,144,Little Italy/NoLiTa,117481,0.019,2
+2024,148,Lower East Side,117092,0.0054,2
+2024,151,Manhattan Valley,87536,0.0272,3
+2024,152,Manhattanville,8476,0.1644,6
+2024,153,Marble Hill,243,0.9017,68
+2024,158,Meatpacking/West Village West,110827,0.0127,3
+2024,161,Midtown Center,509301,0.0,0
+2024,162,Midtown East,381087,0.0005,1
+2024,163,Midtown North,325080,0.0005,1
+2024,164,Midtown South,255456,0.0,0
+2024,166,Morningside Heights,54017,0.0303,3
+2024,170,Murray Hill,308773,0.0014,1
+2024,186,Penn Station/Madison Sq West,372347,0.0,0
+2024,194,Randalls Island,461,0.832,43
+2024,202,Roosevelt Island,657,0.7563,23
+2024,209,Seaport,22871,0.101,5
+2024,211,SoHo,94444,0.0299,3
+2024,224,Stuy Town/Peter Cooper Village,16250,0.0752,4
+2024,229,Sutton Place/Turtle Bay North,187561,0.0023,1
+2024,230,Times Sq/Theatre District,377768,0.0032,7
+2024,231,TriBeCa/Civic Center,149784,0.0145,3
+2024,232,Two Bridges/Seward Park,16080,0.0566,4
+2024,233,UN/Turtle Bay South,121851,0.0059,2
+2024,234,Union Sq,300835,0.0041,1
+2024,236,Upper East Side North,489948,0.0095,2
+2024,237,Upper East Side South,554290,0.0036,2
+2024,238,Upper West Side North,217414,0.01,2
+2024,239,Upper West Side South,313968,0.0063,2
+2024,243,Washington Heights North,3012,0.3918,11
+2024,244,Washington Heights South,9268,0.1735,11
+2024,246,West Chelsea/Hudson Yards,189429,0.0104,4
+2024,249,West Village,247210,0.0009,1
+2024,261,World Trade Center,58970,0.0399,4
+2024,262,Yorkville East,153955,0.0231,3
+2024,263,Yorkville West,208577,0.0005,1
+2025,4,Alphabet City,46209,0.0041,1
+2025,12,Battery Park,3586,0.4932,16
+2025,13,Battery Park City,77905,0.0448,4
+2025,24,Bloomingdale,37688,0.0136,2
+2025,41,Central Harlem,59189,0.0045,1
+2025,42,Central Harlem North,43693,0.0036,2
+2025,43,Central Park,168746,0.0466,4
+2025,45,Chinatown,29233,0.0371,4
+2025,48,Clinton East,297538,0.0,0
+2025,50,Clinton West,90105,0.0018,1
+2025,68,East Chelsea,324338,0.0,0
+2025,74,East Harlem North,52483,0.0072,2
+2025,75,East Harlem South,100759,0.0005,1
+2025,79,East Village,323947,0.0,0
+2025,87,Financial District North,91949,0.0063,1
+2025,88,Financial District South,48943,0.038,3
+2025,90,Flatiron,190638,0.0,0
+2025,100,Garment District,170993,0.0,0
+2025,103,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2025,104,Governor's Island/Ellis Island/Liberty Island,0,1.0,2208
+2025,105,Governor's Island/Ellis Island/Liberty Island,5,0.9977,805
+2025,107,Gramercy,249526,0.0005,1
+2025,113,Greenwich Village North,181697,0.0009,1
+2025,114,Greenwich Village South,184412,0.0018,1
+2025,116,Hamilton Heights,27371,0.0086,2
+2025,120,Highbridge Park,276,0.885,58
+2025,125,Hudson Sq,60874,0.0149,3
+2025,127,Inwood,6531,0.1445,5
+2025,128,Inwood Hill Park,590,0.7835,25
+2025,137,Kips Bay,144853,0.0,0
+2025,140,Lenox Hill East,246599,0.0005,1
+2025,141,Lenox Hill West,281165,0.0,0
+2025,142,Lincoln Square East,391713,0.0014,1
+2025,143,Lincoln Square West,149421,0.005,1
+2025,144,Little Italy/NoLiTa,142062,0.0063,1
+2025,148,Lower East Side,155227,0.0,0
+2025,151,Manhattan Valley,101988,0.0109,1
+2025,152,Manhattanville,17088,0.0485,5
+2025,153,Marble Hill,688,0.7523,30
+2025,158,Meatpacking/West Village West,121208,0.0077,1
+2025,161,Midtown Center,537602,0.0,0
+2025,162,Midtown East,396980,0.0,0
+2025,163,Midtown North,331963,0.0,0
+2025,164,Midtown South,268195,0.0,0
+2025,166,Morningside Heights,79856,0.005,2
+2025,170,Murray Hill,330407,0.0005,1
+2025,186,Penn Station/Madison Sq West,401944,0.0,0
+2025,194,Randalls Island,528,0.8057,27
+2025,202,Roosevelt Island,2135,0.4257,11
+2025,209,Seaport,28639,0.0439,3
+2025,211,SoHo,106400,0.0154,3
+2025,224,Stuy Town/Peter Cooper Village,29958,0.0245,3
+2025,229,Sutton Place/Turtle Bay North,204932,0.0014,1
+2025,230,Times Sq/Theatre District,379910,0.0023,5
+2025,231,TriBeCa/Civic Center,177221,0.0014,1
+2025,232,Two Bridges/Seward Park,37583,0.0095,2
+2025,233,UN/Turtle Bay South,135176,0.0023,2
+2025,234,Union Sq,337441,0.0005,1
+2025,236,Upper East Side North,527296,0.0018,1
+2025,237,Upper East Side South,596348,0.0014,1
+2025,238,Upper West Side North,242805,0.0023,1
+2025,239,Upper West Side South,334087,0.0023,1
+2025,243,Washington Heights North,14596,0.053,4
+2025,244,Washington Heights South,31472,0.0118,2
+2025,246,West Chelsea/Hudson Yards,230661,0.0023,1
+2025,249,West Village,271063,0.0,0
+2025,261,World Trade Center,64211,0.0299,3
+2025,262,Yorkville East,177997,0.0068,2
+2025,263,Yorkville West,234699,0.0005,1

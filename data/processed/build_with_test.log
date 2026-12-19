@@ -1,0 +1,106 @@
+lookup: 265 unique LocationID, 69 Manhattan zones
+2017-10 raw  9,768,672  kept(Manhattan)  8,874,040
+2017-11 raw  9,284,803  kept(Manhattan)  8,438,399
+2017-12 raw  9,508,501  kept(Manhattan)  8,659,728
+2018-10 raw  8,834,520  kept(Manhattan)  7,976,350
+2018-11 raw  8,155,449  kept(Manhattan)  7,359,859
+2018-12 raw  8,195,675  kept(Manhattan)  7,406,561
+2019-10 raw  7,213,891  kept(Manhattan)  6,553,029
+2019-11 raw  6,878,111  kept(Manhattan)  6,280,598
+2019-12 raw  6,896,317  kept(Manhattan)  6,273,393
+2022-10 raw  3,675,411  kept(Manhattan)  3,250,617
+2022-11 raw  3,252,717  kept(Manhattan)  2,875,919
+2022-12 raw  3,399,549  kept(Manhattan)  3,002,078
+2023-10 raw  3,522,285  kept(Manhattan)  3,112,599
+2023-11 raw  3,339,715  kept(Manhattan)  2,966,452
+2023-12 raw  3,376,567  kept(Manhattan)  3,028,767
+2024-10 raw  3,833,771  kept(Manhattan)  3,377,903
+2024-11 raw  3,646,369  kept(Manhattan)  3,231,934
+2024-12 raw  3,668,371  kept(Manhattan)  3,250,896
+2025-10 raw  4,428,699  kept(Manhattan)  3,818,184
+2025-11 raw  4,181,444  kept(Manhattan)  3,607,948
+2025-12 raw  4,305,006  kept(Manhattan)  3,707,209
+
+exclusions by year:
+      raw_rows  null_pickup  null_zone  outside_month  unmatched_zone  non_manhattan  manhattan_kept
+year                                                                                                
+2017  28561976            0          0           1022               0        2588787        25972167
+2018  25185644            0          0           1712               0        2441162        22742770
+2019  20988319            0          0           1335               0        1879964        19107020
+2022  10327677            0          0            234               0        1198829         9128614
+2023  10238567            0          0            127               0        1130622         9107818
+2024  11148511            0          0            124               0        1287654         9860733
+2025  12915149            0          0             46               0        1781762        11133341
+
+grid: 1,066,464 cells, 107,052,463 trips, zero cells 13.42%
+dst_dup cells: 483
+suspect-outage hours (non-holiday, total < 20% of weekday-hour median or 0): 1
+                 ts  manhattan_total  year  dow  hour  ratio_to_median  holiday_low  suspect_outage
+2025-12-27 02:00:00              817  2025    5     2         0.199707        False            True
+holiday-low hours (same rule, on holidays; kept as data): 18
+                 ts  manhattan_total  ratio_to_median
+2017-12-25 06:00:00             1390            0.184
+2017-12-25 07:00:00             1929            0.145
+2017-12-25 08:00:00             2351            0.154
+2018-12-25 06:00:00             1215            0.175
+2018-12-25 07:00:00             1714            0.138
+2018-12-25 08:00:00             2194            0.153
+2019-12-25 06:00:00              974            0.194
+2019-12-25 07:00:00             1405            0.134
+2019-12-25 08:00:00             1867            0.147
+2022-12-25 02:00:00              502            0.144
+2022-12-25 03:00:00              359            0.151
+2022-12-25 04:00:00              232            0.186
+2023-12-25 07:00:00              526            0.158
+2023-12-25 08:00:00              736            0.171
+2024-12-25 07:00:00              552            0.131
+2024-12-25 08:00:00              773            0.135
+2025-12-25 07:00:00              824            0.172
+2025-12-25 08:00:00             1016            0.154
+
+zones with zero trips in a whole year:
+ year  zone                                     zone_name
+ 2017   104 Governor's Island/Ellis Island/Liberty Island
+ 2018   103 Governor's Island/Ellis Island/Liberty Island
+ 2018   104 Governor's Island/Ellis Island/Liberty Island
+ 2019   103 Governor's Island/Ellis Island/Liberty Island
+ 2019   104 Governor's Island/Ellis Island/Liberty Island
+ 2022   103 Governor's Island/Ellis Island/Liberty Island
+ 2022   104 Governor's Island/Ellis Island/Liberty Island
+ 2023   103 Governor's Island/Ellis Island/Liberty Island
+ 2023   104 Governor's Island/Ellis Island/Liberty Island
+ 2024   103 Governor's Island/Ellis Island/Liberty Island
+ 2024   104 Governor's Island/Ellis Island/Liberty Island
+ 2025   103 Governor's Island/Ellis Island/Liberty Island
+ 2025   104 Governor's Island/Ellis Island/Liberty Island
+
+holiday completeness:
+ year           holiday       date  zone_hours  trips  zero_cells  suspect_outage_hours  dst_dup_cells
+ 2017     christmas_eve 2017-12-24        1656 191993         180                     0              0
+ 2017         christmas 2017-12-25        1656 132628         202                     0              0
+ 2017      thanksgiving 2017-11-23        1656 174011         183                     0              0
+ 2017 thanksgiving_next 2017-11-24        1656 197882         202                     0              0
+ 2018     christmas_eve 2018-12-24        1656 170470         196                     0              0
+ 2018         christmas 2018-12-25        1656 110351         200                     0              0
+ 2018      thanksgiving 2018-11-22        1656 156631         183                     0              0
+ 2018 thanksgiving_next 2018-11-23        1656 177860         218                     0              0
+ 2019     christmas_eve 2019-12-24        1656 151400         195                     0              0
+ 2019         christmas 2019-12-25        1656  90525         208                     0              0
+ 2019      thanksgiving 2019-11-28        1656 124883         186                     0              0
+ 2019 thanksgiving_next 2019-11-29        1656 149271         218                     0              0
+ 2022     christmas_eve 2022-12-24        1656  67024         273                     0              0
+ 2022         christmas 2022-12-25        1656  42045         303                     0              0
+ 2022      thanksgiving 2022-11-24        1656  62053         259                     0              0
+ 2022 thanksgiving_next 2022-11-25        1656  76302         289                     0              0
+ 2023     christmas_eve 2023-12-24        1656  59362         268                     0              0
+ 2023         christmas 2023-12-25        1656  38431         319                     0              0
+ 2023      thanksgiving 2023-11-23        1656  58178         257                     0              0
+ 2023 thanksgiving_next 2023-11-24        1656  68912         327                     0              0
+ 2024     christmas_eve 2024-12-24        1656  72376         266                     0              0
+ 2024         christmas 2024-12-25        1656  46412         287                     0              0
+ 2024      thanksgiving 2024-11-28        1656  66523         230                     0              0
+ 2024 thanksgiving_next 2024-11-29        1656  75343         298                     0              0
+ 2025     christmas_eve 2025-12-24        1656  85703         180                     0              0
+ 2025         christmas 2025-12-25        1656  53988         187                     0              0
+ 2025      thanksgiving 2025-11-27        1656  78694         181                     0              0
+ 2025 thanksgiving_next 2025-11-28        1656  85187         199                     0              0
