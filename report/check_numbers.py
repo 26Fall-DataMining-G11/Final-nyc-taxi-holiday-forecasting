@@ -43,4 +43,21 @@ print(e.to_string())
 ta = pd.read_parquet(R + "/data/processed/grid_with_test.parquet", columns=["year", "y"]).groupby("year").y
 for y, v in ta:
     chk(f"data {y}", f"{v.sum()/1e6:.2f} & {v.mean():.1f} & {100*(v==0).mean():.1f}\\%")
+N = D + "neighborhoods/"
+z = pd.read_csv(N + "zones.csv").set_index("zone"); k = pd.read_csv(N + "correlations.csv"); h = pd.read_csv(N + "hours.csv")
+P = ["2017-19", "2022-24", "2025"]
+ch = k[(k.cuisine == "chinese") & (k.zones == "all")].set_index("period").loc[P]; it = k[(k.cuisine == "italian") & (k.zones == "all")]
+chk("rho", "$\\rho=%.2f$, %.2f and %.2f" % tuple(ch.rho)); chk("partial", "%.2f, %.2f and %.2f" % tuple(ch.rho_all))
+chk("perm p", "$p=%.2f$, %.2f, %.2f" % tuple(ch.p_all)); assert (ch.p < 0.01).all()
+chk("italian", "$%.2f$ to $%.2f$" % (it.rho.max(), it.rho.min())); chk("italian p", "$p\\leq%.3f$" % it.p_all.max())
+rg = lambda c, b: "%.0f--%.0f\\%%" % (100 * h[h.block.isin(b)][c].min(), 100 * h[h.block.isin(b)][c].max())
+for c, b in [("chinatown", ["06-11"]), ("other", ["06-11"]), ("chinatown", ["11-17", "17-23"]), ("other", ["11-17", "17-23"])]: chk("hours " + c, rg(c, b))
+for zz, v in [(125, "Hudson Square kept %.0f"), (45, "Chinatown %.0f"), (42, "Central Harlem North %.0f")]: chk(str(zz), v % (100 * z.loc[zz, "kept_2017-19"]))
+chk("Chinatown min", "at least %.0f" % (100 * z.loc[45, ["kept_" + p for p in P]].min())); assert len(z) == 52
+gt = pd.read_parquet(R + "/data/processed/grid_with_test.parquet"); gt["md"] = gt.ts.dt.strftime("%m-%d")
+c = gt[(gt.zone == 45)].groupby(["year", "md"]).y.sum().unstack()
+chk("Chinatown trips", "%d--%d trips" % (c["12-25"].min(), c["12-25"].max())); print("Chinatown 2024 Dec 18, 25:", c.loc[2024, "12-18"], c.loc[2024, "12-25"])
+t = pd.read_csv(R + "/data/external/restaurants_by_tract.csv"); chk("restaurants", f"{t.restaurants.sum():,}")
+sl = pd.read_csv(D + "slices_metrics.csv"); sl = sl[sl.period == "christmas"].groupby(["slice", "level"])[["MAE_R", "MAE_C"]].mean()
+chk("Dec 24 folds", "%.2f to %.2f" % tuple(sl.loc[("day", "day1")])); chk("low volume folds", "%.2f to %.2f" % tuple(sl.loc[("volume", "low")]))
 print("PROBLEMS:", bad)

@@ -34,6 +34,7 @@ python3 src/11_error_analysis.py  # E6 error analysis
 python3 src/12_final_tuning.py    # parameter selection for the final model (dev data only)
 python3 src/13_final_test.py --dry-run   # rehearsal of the final run on 2024
 python3 -m pytest tests           # leakage and inference tests
+python3 src/14_neighborhoods.py   # after the test: restaurants and Christmas demand by zone (needs shapely)
 ```
 
 The design is frozen in [`FREEZE.md`](FREEZE.md) (tag `design-freeze`). Only after that,

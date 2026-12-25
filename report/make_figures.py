@@ -15,7 +15,7 @@ OUT = os.path.join(ROOT, "report", "figures")
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({
-    "font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+    "font.family": "DejaVu Sans", "font.size": 7.5, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
     "grid.linewidth": 0.5, "axes.axisbelow": True, "legend.frameon": False, "lines.linewidth": 1.6,
     "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
@@ -77,7 +77,7 @@ def fig_importance():
     names = {"base calendar": "Base calendar", "recent volume": "Recent volume", "daily/weekly cycle": "Daily/weekly cycle",
              "holiday calendar (F)": "Holiday calendar F", "HSI (S)": "HSI S"}
     rows = [(names[r.group], r) for r in gr.itertuples()] + [(None, None)] + [(r.target, r) for r in ft.itertuples()]
-    fig, ax = plt.subplots(figsize=(3.15, 4.1))
+    fig, ax = plt.subplots(figsize=(3.15, 3.1))
     ticks, labs = [], []
     for i, (n, r) in enumerate(rows):
         if r is None:
@@ -92,7 +92,7 @@ def fig_importance():
     ax.set_xticks([0, 0.1, 1, 10], ["0", "0.1", "1", "10"])
     ax.set_xlim(-0.12, 60)
     ax.axvline(0, color=INK2, lw=0.7)
-    ax.set_yticks(ticks, labs, fontsize=6.4, color=INK)
+    ax.set_yticks(ticks, labs, fontsize=6, color=INK)
     ax.set_ylim(len(rows) - 0.4, -0.6)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("MAE increase when shuffled (trips/zone/hour)")
@@ -102,6 +102,37 @@ def fig_importance():
     fig.savefig(os.path.join(OUT, "fig_importance.png"), dpi=200)
 
 
+def fig_neighborhoods():
+    d = os.path.join(ROOT, "data/results/neighborhoods")
+    h = pd.read_csv(os.path.join(d, "hours.csv")).groupby("block", sort=False)
+    z = pd.read_csv(os.path.join(d, "zones.csv")).set_index("zone")
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 1.45), gridspec_kw={"wspace": 0.42, "width_ratios": [1, 1]})
+    x = np.arange(h.ngroups)
+    for k, col, lab, ls in [("chinatown", ORANGE, "Chinatown", "-"), ("other", BLUE, "other zones", "-")]:
+        m, lo, hi = h[k].mean() * 100, h[k].min() * 100, h[k].max() * 100
+        a.fill_between(x, lo, hi, color=col, alpha=0.18, lw=0)
+        a.plot(x, m, color=col, marker="o", ms=3)
+        a.text(3.05, 158 if k == "chinatown" else 8, lab, color=col, fontsize=6.4, ha="right", va="bottom")
+    a.axhline(100, color=INK2, lw=0.7, ls="--")
+    a.set_xticks(x, ["0-6", "6-11", "11-17", "17-23"], fontsize=6)
+    a.set_ylim(0, 180)
+    a.set_xlabel("hour of Dec 25", fontsize=6.8); a.set_ylabel("% of normal pickups", fontsize=6.8)
+    a.set_title("(a) By time of day", fontsize=7.2, loc="left", color=INK)
+    far = z.north > 40.785
+    for m, col, lab in [(~far, BLUE, "south of 96th St"), (far, AQUA, "north")]:
+        b.plot(z.chinese_share[m], 100 * z["kept_2025"][m], "o", ms=2.9, color=col, mec="white", mew=0.3, label=lab)
+    b.plot(z.chinese_share[45], 100 * z["kept_2025"][45], "o", ms=4, color=ORANGE)
+    b.text(z.chinese_share[45], 100 * z["kept_2025"][45] - 7, "Chinatown", color=ORANGE, fontsize=6.2, ha="right", va="top")
+    b.set_xlabel("Chinese share of restaurants (%)", fontsize=6.8)
+    b.set_ylim(0, 128); b.set_yticks([0, 50, 100])
+    b.set_title("(b) By zone, 2025", fontsize=7.2, loc="left", color=INK)
+    for ax in (a, b):
+        ax.tick_params(labelsize=6.2)
+    fig.savefig(os.path.join(OUT, "fig_neighborhoods.pdf"))
+    fig.savefig(os.path.join(OUT, "fig_neighborhoods.png"), dpi=200)
+
+
 if __name__ == "__main__":
     fig_eda()
     fig_importance()
+    fig_neighborhoods()
