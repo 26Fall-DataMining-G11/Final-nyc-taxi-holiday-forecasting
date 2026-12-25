@@ -61,6 +61,19 @@ def hourly_kept(zones):
     return pd.DataFrame(rows)
 
 
+def meal_kept(zones, years, holiday):
+    """Pickups at 11:00-23:00 on Dec 25 or Thanksgiving over the mean of the same weekday 7 and 14 days before."""
+    g = pd.read_parquet(os.path.join(ROOT, "data/processed/grid_with_test.parquet"))
+    g = g[g.zone.isin(zones) & g.year.isin(years) & g.ts.dt.hour.between(11, 22)]
+    day, a, c = g.ts.dt.normalize(), 0, 0
+    for y in years:
+        nov = pd.date_range(f"{y}-11-01", f"{y}-11-30")
+        t = pd.Timestamp(f"{y}-12-25") if holiday == "christmas" else nov[nov.dayofweek == 3][3]
+        tot = lambda ds: g[day.isin(ds)].groupby("zone").y.sum().reindex(zones).fillna(0)
+        a, c = a + tot([t]), c + tot([t - pd.Timedelta(days=k) for k in (7, 14)]) / 2
+    return a / c
+
+
 def partial(a, b, ctrl):
     r = lambda v: rankdata(v)
     X = np.column_stack([np.ones(len(a))] + [r(c) for c in ctrl])
@@ -121,6 +134,43 @@ def main():
             print(p, lab, "rho with kept", round(spearmanr(v, k)[0], 2))
     r = pd.DataFrame(rows)
     r.round(6).to_csv(os.path.join(OUT, "correlations.csv"), index=False)
+    # Is Chinatown special on Christmas only? Same hours on Thanksgiving as the control holiday.
+    allp = {str(y): [y] for ys in PERIODS.values() for y in ys} | {"all": sum(PERIODS.values(), [])}
+    m = []
+    for hol in ["christmas", "thanksgiving"]:
+        for lab, ys in allp.items():
+            v = meal_kept(t.index, ys, hol)
+            m.append(dict(holiday=hol, years=lab, chinatown=v[45], median_zone=v.median(), rank=int((v > v[45]).sum()) + 1, n=len(v)))
+            if lab == "all":
+                t["meal_" + hol] = v
+    m = pd.DataFrame(m)
+    m.round(4).to_csv(os.path.join(OUT, "meal_hours.csv"), index=False)
+    print(m.round(3).to_string())
+    # Seven-year view of the citywide link, on both holidays, and what separates the periods.
+    lv = np.log(n.unstack().loc[t.index].mean(axis=1).values)
+    ct = [t.north.values, lv, wk.unstack().loc[t.index].mean(axis=1).values]
+    s, w = t.chinese_share.values, t.index != 45
+    day = np.exp(np.log(x.unstack().loc[t.index] / n.unstack().loc[t.index]).mean(axis=1)).values
+    e = []
+    for lab, v in {"christmas, whole day": day, "christmas, 11-23h": t.meal_christmas.values, "thanksgiving, 11-23h": t.meal_thanksgiving.values}.items():
+        for z_, k_ in {"all": np.ones(len(t), bool), "without Chinatown": w}.items():
+            cc = [c[k_] for c in ct]
+            e.append(dict(outcome=lab, zones=z_, rho_all=partial(s[k_], v[k_], cc), p_all=perm_p(s[k_], v[k_], cc, rng)))
+    e = pd.DataFrame(e)
+    e.round(6).to_csv(os.path.join(OUT, "pooled.csv"), index=False)
+    print(e.round(3).to_string())
+    P0, P1 = "2017-19", "2022-24"
+    cp = lambda p: [t.north.values, np.log(t["vol_" + p].values), t["wkend_" + p].values]
+    yr = {y: partial(s, (x.unstack()[y] / n.unstack()[y]).loc[t.index].values, [t.north.values, np.log(n.unstack()[y].loc[t.index].values), wk.unstack()[y].loc[t.index].values]) for y in sum(PERIODS.values(), [])}
+    ds = []
+    for _ in range(3000):
+        i = rng.integers(0, len(t), len(t))
+        f = lambda p: partial(s[i], t["kept_" + p].values[i], [c[i] for c in cp(p)])
+        ds.append(f(P0) - f(P1))
+    pd.Series({**{f"partial_{y}": v for y, v in yr.items()}, "diff_lo": np.percentile(ds, 2.5), "diff_hi": np.percentile(ds, 97.5)}).round(4).to_csv(os.path.join(OUT, "by_year.csv"), header=["value"])
+    k_ = ~t.index.isin([79, 148])
+    print("2022-24 without East Village and Lower East Side:", round(partial(s[k_], t["kept_" + P1].values[k_], [c[k_] for c in cp(P1)]), 3))
+    t.round(4).to_csv(os.path.join(OUT, "zones.csv"))
     pd.set_option("display.width", 200)
     print(r.round(3).to_string())
     print(t.sort_values("chinese_share")[["name", "restaurants", "chinese", "chinese_share", "latin_share", "italian_share", "kept_2017-19", "kept_2022-24", "kept_2025"]].round(2).to_string())

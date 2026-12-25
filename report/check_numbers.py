@@ -47,17 +47,21 @@ N = D + "neighborhoods/"
 z = pd.read_csv(N + "zones.csv").set_index("zone"); k = pd.read_csv(N + "correlations.csv"); h = pd.read_csv(N + "hours.csv")
 P = ["2017-19", "2022-24", "2025"]
 ch = k[(k.cuisine == "chinese") & (k.zones == "all")].set_index("period").loc[P]; it = k[(k.cuisine == "italian") & (k.zones == "all")]
-chk("rho", "$\\rho=%.2f$, %.2f and %.2f" % tuple(ch.rho)); chk("partial", "%.2f, %.2f and %.2f" % tuple(ch.rho_all))
-chk("perm p", "$p=%.2f$, %.2f, %.2f" % tuple(ch.p_all)); assert (ch.p < 0.01).all()
-chk("italian", "$%.2f$ to $%.2f$" % (it.rho.max(), it.rho.min())); chk("italian p", "$p\\leq%.3f$" % it.p_all.max())
-rg = lambda c, b: "%.0f--%.0f\\%%" % (100 * h[h.block.isin(b)][c].min(), 100 * h[h.block.isin(b)][c].max())
-for c, b in [("chinatown", ["06-11"]), ("other", ["06-11"]), ("chinatown", ["11-17", "17-23"]), ("other", ["11-17", "17-23"])]: chk("hours " + c, rg(c, b))
+chk("rho", "$\\rho=%.2f$, %.2f, %.2f" % tuple(ch.rho))
+m = pd.read_csv(N + "meal_hours.csv"); po = pd.read_csv(N + "pooled.csv").set_index(["outcome", "zones"]); by = pd.read_csv(N + "by_year.csv", index_col=0).value
+mx, mt = m[(m.holiday == "christmas") & (m.years == "all")].iloc[0], m[(m.holiday == "thanksgiving") & (m.years == "all")].iloc[0]
+chk("meal", "it keeps %.0f\\%% of normal over seven years, against %.0f\\%%" % (100 * mx.chinatown, 100 * mx.median_zone)); chk("tg", "it keeps %.0f\\%%" % (100 * mt.chinatown))
+rk = m[(m.holiday == "christmas") & (m.years != "all")]["rank"].tolist(); assert rk[-4:] == [1] * 4 and max(rk) == 4 and mt["rank"] == 10 and mx.median_zone < mt.median_zone
+a, b = po.loc[("christmas, whole day", "all")], po.loc[("christmas, whole day", "without Chinatown")]
+chk("pooled", "%.2f overall ($p=%.2f$)" % tuple(a)); chk("pooled w/o", "%.2f ($p=%.2f$) without" % tuple(b)); assert (by.filter(like="partial") > 0).all()
 for zz, v in [(125, "Hudson Square kept %.0f"), (45, "Chinatown %.0f"), (42, "Central Harlem North %.0f")]: chk(str(zz), v % (100 * z.loc[zz, "kept_2017-19"]))
-chk("Chinatown min", "at least %.0f" % (100 * z.loc[45, ["kept_" + p for p in P]].min())); assert len(z) == 52
+assert len(z) == 52
 gt = pd.read_parquet(R + "/data/processed/grid_with_test.parquet"); gt["md"] = gt.ts.dt.strftime("%m-%d")
 c = gt[(gt.zone == 45)].groupby(["year", "md"]).y.sum().unstack()
 chk("Chinatown trips", "%d--%d trips" % (c["12-25"].min(), c["12-25"].max())); print("Chinatown 2024 Dec 18, 25:", c.loc[2024, "12-18"], c.loc[2024, "12-25"])
 t = pd.read_csv(R + "/data/external/restaurants_by_tract.csv"); chk("restaurants", f"{t.restaurants.sum():,}")
 sl = pd.read_csv(D + "slices_metrics.csv"); sl = sl[sl.period == "christmas"].groupby(["slice", "level"])[["MAE_R", "MAE_C"]].mean()
 chk("Dec 24 folds", "%.2f to %.2f" % tuple(sl.loc[("day", "day1")])); chk("low volume folds", "%.2f to %.2f" % tuple(sl.loc[("volume", "low")]))
+for v in (42, 74): assert z.loc[v, "meal_thanksgiving"] > z.loc[v, "meal_christmas"] > 1
+assert z.loc[45, "meal_christmas"] > 1 > z.loc[45, "meal_thanksgiving"] and (z.meal_christmas > 1).sum() == 3
 print("PROBLEMS:", bad)

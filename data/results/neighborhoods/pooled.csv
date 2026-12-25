@@ -1,0 +1,7 @@
+outcome,zones,rho_all,p_all
+"christmas, whole day",all,0.301059,0.031997
+"christmas, whole day",without Chinatown,0.232003,0.10189
+"christmas, 11-23h",all,0.338715,0.012199
+"christmas, 11-23h",without Chinatown,0.279256,0.044596
+"thanksgiving, 11-23h",all,0.412816,0.0025
+"thanksgiving, 11-23h",without Chinatown,0.359464,0.009699

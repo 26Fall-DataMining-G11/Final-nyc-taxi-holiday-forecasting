@@ -106,7 +106,7 @@ def fig_neighborhoods():
     d = os.path.join(ROOT, "data/results/neighborhoods")
     h = pd.read_csv(os.path.join(d, "hours.csv")).groupby("block", sort=False)
     z = pd.read_csv(os.path.join(d, "zones.csv")).set_index("zone")
-    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 1.45), gridspec_kw={"wspace": 0.42, "width_ratios": [1, 1]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(3.25, 1.45), gridspec_kw={"wspace": 0.5, "width_ratios": [1, 1]})
     x = np.arange(h.ngroups)
     for k, col, lab, ls in [("chinatown", ORANGE, "Chinatown", "-"), ("other", BLUE, "other zones", "-")]:
         m, lo, hi = h[k].mean() * 100, h[k].min() * 100, h[k].max() * 100
@@ -118,14 +118,17 @@ def fig_neighborhoods():
     a.set_ylim(0, 180)
     a.set_xlabel("hour of Dec 25", fontsize=6.8); a.set_ylabel("% of normal pickups", fontsize=6.8)
     a.set_title("(a) By time of day", fontsize=7.2, loc="left", color=INK)
-    far = z.north > 40.785
-    for m, col, lab in [(~far, BLUE, "south of 96th St"), (far, AQUA, "north")]:
-        b.plot(z.chinese_share[m], 100 * z["kept_2025"][m], "o", ms=2.9, color=col, mec="white", mew=0.3, label=lab)
-    b.plot(z.chinese_share[45], 100 * z["kept_2025"][45], "o", ms=4, color=ORANGE)
-    b.text(z.chinese_share[45], 100 * z["kept_2025"][45] - 7, "Chinatown", color=ORANGE, fontsize=6.2, ha="right", va="top")
-    b.set_xlabel("Chinese share of restaurants (%)", fontsize=6.8)
-    b.set_ylim(0, 128); b.set_yticks([0, 50, 100])
-    b.set_title("(b) By zone, 2025", fontsize=7.2, loc="left", color=INK)
+    b.plot([20, 138], [20, 138], color=INK2, lw=0.7, ls="--")
+    o = z.index != 45
+    b.plot(100 * z.meal_thanksgiving[o], 100 * z.meal_christmas[o], "o", ms=2.9, color=BLUE, mec="white", mew=0.3)
+    b.plot(100 * z.meal_thanksgiving[45], 100 * z.meal_christmas[45], "o", ms=4, color=ORANGE)
+    b.text(100 * z.meal_thanksgiving[45], 100 * z.meal_christmas[45] + 5, "Chinatown", color=ORANGE, fontsize=6.2, ha="center", va="bottom")
+    b.set_xlabel("% kept on Thanksgiving", fontsize=6.8); b.set_ylabel("% kept on Dec 25", fontsize=6.8)
+    top = 100 * max(z.meal_thanksgiving.max(), z.meal_christmas.max()) + 12
+    h2 = z.index.isin([42, 74])
+    b.text(100 * z.meal_thanksgiving[h2].max() + 5, 100 * z.meal_christmas[h2].max() + 5, "N. Harlem", color=BLUE, fontsize=6.2, ha="right", va="bottom")
+    b.set_xlim(15, top); b.set_ylim(15, 140); b.set_xticks([50, 100, 150]); b.set_yticks([50, 100])
+    b.set_title("(b) By zone, 11-23h", fontsize=7.2, loc="left", color=INK)
     for ax in (a, b):
         ax.tick_params(labelsize=6.2)
     fig.savefig(os.path.join(OUT, "fig_neighborhoods.pdf"))

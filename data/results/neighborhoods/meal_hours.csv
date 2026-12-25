@@ -1,0 +1,17 @@
+holiday,years,chinatown,median_zone,rank,n
+christmas,2017,1.2171,0.5376,2,52
+christmas,2018,1.1953,0.4488,2,52
+christmas,2019,0.9134,0.4081,4,52
+christmas,2022,1.2823,0.5304,1,52
+christmas,2023,1.6085,0.4561,1,52
+christmas,2024,1.4724,0.3907,1,52
+christmas,2025,1.0896,0.3887,1,52
+christmas,all,1.1841,0.4476,1,52
+thanksgiving,2017,0.7147,0.5575,11,52
+thanksgiving,2018,0.7587,0.7183,20,52
+thanksgiving,2019,0.6981,0.5493,11,52
+thanksgiving,2022,1.0476,0.6156,6,52
+thanksgiving,2023,0.8523,0.4811,8,52
+thanksgiving,2024,0.7059,0.5067,10,52
+thanksgiving,2025,0.9091,0.5485,8,52
+thanksgiving,all,0.773,0.5789,10,52
