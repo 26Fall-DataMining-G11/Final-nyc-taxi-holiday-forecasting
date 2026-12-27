@@ -139,7 +139,7 @@ def c07_dispatch():
 
 def c08_years():
     c = pd.read_csv(os.path.join(D, "results/final/cross_year.csv")).pivot(index="year", columns="period", values="pct")
-    fig, axs = plt.subplots(1, 3, figsize=(11, 3.9), sharey=True, gridspec_kw={"wspace": 0.08})
+    fig, axs = plt.subplots(1, 3, figsize=(15, 4.5), sharey=True, gridspec_kw={"wspace": 0.08})
     for ax, k, t in zip(axs, ["christmas", "thanksgiving", "dec_other"], ["Christmas: 4 of 4", "Thanksgiving: 4 of 4", "Ordinary days: 1 of 4"]):
         ax.bar(range(4), c[k], 0.62, color=[OURS if v > 0 else BASE for v in c[k]]); ax.axhline(0, color=INK, lw=1.2)
         for i, v in enumerate(c[k]): ax.text(i, v + (0.8 if v > 0 else -0.8), f"{v:+.1f}", ha="center", va="bottom" if v > 0 else "top", weight="bold")
