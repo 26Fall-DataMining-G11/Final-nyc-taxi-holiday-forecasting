@@ -35,7 +35,7 @@ for k in ["daily/weekly cycle", "holiday calendar (F)", "HSI (S)"]:
 for k in ["hol_block", "days_to_holiday", "is_xmas", "lag168"]:
     chk(k, f"{im[(im.kind=='feature') & (im.target==k)].imp_christmas.iloc[0]:.2f}")
 s = pd.read_csv(D + "final/slices.csv"); s = s[s.period == "christmas"].set_index(["slice", "level"])
-for k in [("day","day1"),("day","day2"),("block","12-18"),("volume","high"),("crz","in"),("crz","out")]:
+for k in [("day","day1"),("day","day2"),("block","12-18"),("volume","high")]:
     chk(str(k), f"{-s.loc[k].pct_C_R:.1f}\\%")
 chk("block", f"{s.loc[('block','12-18')].MAE_R:.2f} to {s.loc[('block','12-18')].MAE_C:.2f}")
 e = pd.read_csv(R + "/report/extra_checks.csv")
@@ -50,7 +50,7 @@ ch = k[(k.cuisine == "chinese") & (k.zones == "all")].set_index("period").loc[P]
 chk("rho", "$\\rho=%.2f$, %.2f, %.2f" % tuple(ch.rho))
 m = pd.read_csv(N + "meal_hours.csv"); po = pd.read_csv(N + "pooled.csv").set_index(["outcome", "zones"]); by = pd.read_csv(N + "by_year.csv", index_col=0).value
 mx, mt = m[(m.holiday == "christmas") & (m.years == "all")].iloc[0], m[(m.holiday == "thanksgiving") & (m.years == "all")].iloc[0]
-chk("meal", "it keeps %.0f\\%% of normal over seven years, against %.0f\\%%" % (100 * mx.chinatown, 100 * mx.median_zone)); chk("tg", "it keeps %.0f\\%%" % (100 * mt.chinatown))
+chk("meal", "it keeps %.0f\\%% of normal over seven years (91--161\\%% by year), against %.0f\\%%" % (100 * mx.chinatown, 100 * mx.median_zone)); chk("tg", "it keeps %.0f\\%%" % (100 * mt.chinatown))
 rk = m[(m.holiday == "christmas") & (m.years != "all")]["rank"].tolist(); assert rk[-4:] == [1] * 4 and max(rk) == 4 and mt["rank"] == 10 and mx.median_zone < mt.median_zone
 a, b = po.loc[("christmas, whole day", "all")], po.loc[("christmas, whole day", "without Chinatown")]
 chk("pooled", "%.2f overall ($p=%.2f$)" % tuple(a)); chk("pooled w/o", "%.2f ($p=%.2f$) without" % tuple(b)); assert (by.filter(like="partial") > 0).all()
@@ -64,4 +64,16 @@ sl = pd.read_csv(D + "slices_metrics.csv"); sl = sl[sl.period == "christmas"].gr
 chk("Dec 24 folds", "%.2f to %.2f" % tuple(sl.loc[("day", "day1")])); chk("low volume folds", "%.2f to %.2f" % tuple(sl.loc[("volume", "low")]))
 for v in (42, 74): assert z.loc[v, "meal_thanksgiving"] > z.loc[v, "meal_christmas"] > 1
 assert z.loc[45, "meal_christmas"] > 1 > z.loc[45, "meal_thanksgiving"] and (z.meal_christmas > 1).sum() == 3
+t = pd.read_csv(D + "robustness/trees.csv").query("period=='christmas'").groupby(["trees", "set"]).MAE.mean().unstack()
+chk("trees", "%.1f\\%%, %.1f\\%% and %.1f\\%% with 500, 1000 and 2000" % tuple(100 * (1 - t.C / t.R)))
+dv = pd.read_csv(D + "robustness/dispatch.csv", index_col=0).value
+chk("surplus", "from %.0f to %.0f an hour" % (dv.over_in_top14_lgbm_R, dv.over_in_top14_C)); chk("missed", "from %.0f to %.0f." % (dv.short_in_top14_lgbm_R, dv.short_in_top14_C))
+assert round(dv.overlap_top14_lgbm_R, 1) == round(dv.overlap_top14_C, 1) == 11.5
+fm = pd.read_csv(D + "final/metrics.csv").pivot_table(index="method", columns="period", values="MAE"); g0 = fm.loc["lgbm_R"]
+for a, k_ in [("R+S", "C-F"), ("R+F", "R+F")]:
+    u, w = 100 * (1 - fm.loc[k_, "christmas"] / g0.christmas), 100 * (fm.loc[k_, "dec_other"] / g0.dec_other - 1); assert u >= 5 and w <= 2
+    chk(a, (a + " gains %.1f\\%% at a cost of %.1f\\%%" if a == "R+S" else a + " %.1f\\%% at %.1f\\%%") % (u, w))
+cy = pd.read_csv(D + "final/cross_year.csv"); assert (cy[cy.period != "dec_other"].diff_R_minus_C > 0).sum() == 8
+mm = m[m.years != "all"].pivot(index="years", columns="holiday", values="chinatown"); assert (mm.christmas > mm.thanksgiving).all() and len(mm) == 7
+mz = m[(m.years != "all") & (m.holiday == "christmas")]; chk("by year", "%.0f--%.0f\\%% by year" % (100 * mz.chinatown.min(), 100 * mz.chinatown.max())); chk("median", "(%.0f--%.0f\\%%;" % (100 * mz.median_zone.min(), 100 * mz.median_zone.max()))
 print("PROBLEMS:", bad)

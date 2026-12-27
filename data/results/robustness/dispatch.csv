@@ -1,0 +1,11 @@
+,value
+misjudged_per_hour_lgbm_R,559.9585
+overlap_top14_lgbm_R,11.5208
+mae_in_top14_lgbm_R,18.0504
+over_in_top14_lgbm_R,147.6243
+short_in_top14_lgbm_R,105.0807
+misjudged_per_hour_C,504.2148
+overlap_top14_C,11.4583
+mae_in_top14_C,15.998
+over_in_top14_C,114.8918
+short_in_top14_C,109.0799

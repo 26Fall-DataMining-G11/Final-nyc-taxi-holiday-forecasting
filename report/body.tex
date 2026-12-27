@@ -1,11 +1,11 @@
 \maketitle
 
 \begin{abstract}
-Who still takes a taxi on Christmas? In Manhattan, pickups fall to 35--42\% of normal, and forecasts that copy last week's demand fail. We forecast hourly yellow taxi pickups in 69 zones one hour ahead, for a team that guides drivers, and ask what holiday features add once a model already sees recent demand. On a 2025 test run once, calendar flags plus a zone-level holiday sensitivity index cut MAE by 10.0\% at Christmas (8.12 to 7.31 trips, 95\% CI of the difference [0.36, 1.33]) and 27.3\% at Thanksgiving. Error on other December days rose 2.09\%, above our preset 2\% limit, so we recommend validating a holiday-only switch, not an always-on model. Joining restaurant records afterwards, we find one zone that reverses the holiday: at 11:00--23:00 Chinatown keeps 118\% of its normal Christmas demand, the median zone 45\%, but on Thanksgiving it is unremarkable.
+Who still takes a taxi on Christmas? In Manhattan, pickups fall to 35--42\% of normal, and forecasts that copy last week's demand fail. We forecast hourly yellow taxi pickups in 69 zones one hour ahead, to guide drivers, and ask what holiday features add once a model sees recent demand. On a 2025 test run once, calendar flags and a zone-level holiday sensitivity index, which prove to be substitutes, cut MAE by 10.0\% at Christmas (8.12 to 7.31 trips, 95\% CI of the difference [0.36, 1.33]) and 27.3\% at Thanksgiving. Error on other December days rose 2.09\%, above our preset 2\% limit, so we recommend validating a holiday-only switch, not an always-on model. Exploring restaurant records after the test, we find one zone that reverses the holiday: at 11:00--23:00 Chinatown keeps 118\% of its normal Christmas demand, the median zone 45\%, but on Thanksgiving it is unremarkable.
 \end{abstract}
 
 \section{Introduction}
-New York's yellow taxis are also dispatched through apps \citep{fortune2022}. Our user is the team behind such an app. Every hour it recommends 14 of Manhattan's 69 taxi zones (about 20\%) to idle drivers and needs a pickup count per zone to judge how many cars each can absorb. Too high a forecast sends drivers to empty streets; too low leaves riders waiting.
+New York's yellow taxis are also dispatched through apps \citep{fortune2022}. Our user is the team behind such an app, which every hour recommends 14 of Manhattan's 69 taxi zones (about 20\%) to idle drivers and needs a count per zone to judge how many cars each can absorb. Too high a forecast sends drivers to empty streets; too low leaves riders waiting.
 
 Holidays break the usual shortcut. Across the Wednesdays Dec 18 and 25, 2024, Manhattan pickups fell from 128,705 to 46,412. The mean absolute error (MAE) of ``same hour last week'' rose from 14.1 to 51.0 trips per zone per hour, while that of ``two hours ago'' fell from 31.3 to 11.9: the better rule on a normal day became the worse one. The fall was also uneven: Penn Station kept 52\% of its pickups, SoHo 25\%, and Chinatown gained.
 
@@ -16,7 +16,7 @@ We contribute (1) a leakage-controlled test of holiday features, including a zon
 \section{Related Work}
 Table~\ref{tab:related} compares the closest studies. \citet{yao2018} and \citet{bai2019} learn spatial structure with deep networks and feed holidays in as one input among several. Neither gives a separate error for holidays. \citet{kim2020} use the same data source as we do, at daily level for one Manhattan neighborhood; holidays get a negative coefficient ($-0.34$), but no holiday-only error is given. \citet{laptev2017} target holidays directly with an LSTM; the authors' summary names Christmas Day among the hardest to predict \citep{uber2017}.
 
-Our work differs in four ways: we score holidays separately from ordinary days, isolate the holiday features against the same model without them, limit the harm they may do to ordinary days, and use a second data source to ask why zones differ.
+We instead score holidays and ordinary days separately, isolate the holiday features against the same model without them, limit their harm to ordinary days, and ask why zones differ.
 
 \begin{table*}[t]
 \centering\small
@@ -83,7 +83,7 @@ Year & Raw (M) & Kept (M) & Mean & Zero & Role \\
 \label{tab:data}
 \end{table}
 
-\textbf{Preprocessing.} (i) We keep only pickup time and zone; fare, distance and drop-off are known after the trip and would leak. (ii) Trips dated outside their file's month are dropped (4,600, probably clock errors). (iii) Zone-hours without trips are filled with 0, since no record means no pickup; 13.4\% of cells are zero. (iv) On the night clocks go back, 01:00 covers two real hours; rows that touch it are removed because their count is doubled. (v) Counts are not capped: the largest are real busy hours. (vi) Hours below 20\% of their usual city total are flagged as possible outages; one 2025 hour (Dec 27, 02:00) was flagged and kept, following the rule fixed beforehand. Zone IDs are categories, because their numbers have no order.
+\textbf{Preprocessing.} (i) We keep only pickup time and zone; fare, distance and drop-off are known after the trip and would leak. (ii) Trips dated outside their file's month are dropped (4,600, probably clock errors). (iii) Zone-hours without trips are filled with 0, since no record means no pickup; 13.4\% of cells are zero. (iv) On the night clocks go back, 01:00 covers two real hours; rows that touch it are removed because their count is doubled. (v) Counts are not capped: the largest are real busy hours. (vi) Hours below 20\% of their usual city total are flagged as possible outages; one 2025 hour was flagged and kept, by a rule fixed beforehand. Zone IDs are categories, because their numbers have no order.
 
 \section{Exploratory Feature Analysis}
 \label{sec:eda}
@@ -98,7 +98,7 @@ This section uses only 2017--2019, which are never scored. We use Spearman $\rho
 
 \textbf{Weekly history fails, recent demand holds.} On Dec 25, \feat{lag168} (same hour last week) over-predicts by 94.0 trips per zone-hour on average, against $-3.1$ and $-4.5$ on the same weekday one and two weeks before (Figure~\ref{fig:eda}a). Its correlation with the target falls from 0.974 on other December days to 0.925 on Dec 24--25, while \feat{lag2} moves from 0.923 to 0.927 (Figure~\ref{fig:eda}b). The log ratio of the newest hour to the same hour a week before is nearly unrelated to demand on ordinary days ($\rho=0.04$) but reaches $-0.30$ at Christmas, so it signals an unusual week.
 
-\textbf{Zones react in their own, repeatable way.} Christmas does not come to every zone: over 2017--2019 Hudson Square kept 21\% of its Dec 25 pickups, Chinatown 93\% and Central Harlem North 96\%. One citywide holiday effect would miss this. The ratio correlates at 0.95--0.97 between years (Figure~\ref{fig:eda}c), which motivates a zone-level index. Dec 24 is less stable (0.39 between 2017 and 2018): it fell on a Sunday in 2017 and on a weekday after that.
+\textbf{Zones react in their own, repeatable way.} Christmas does not come to every zone: over 2017--2019 Hudson Square kept 21\% of its Dec 25 pickups, Chinatown 93\% and Central Harlem North 96\%. One citywide holiday effect would miss this. The ratio correlates at 0.95--0.97 between years (Figure~\ref{fig:eda}c), which motivates a zone-level index. Dec 24 is less stable (0.39 between 2017, a Sunday, and 2018).
 
 \textbf{Keep, transform, drop.} Zone (MI 0.92) and hour (0.11) are informative alone. Month (0.003) and day (0.006) are not, yet together they identify Dec 25, so we keep them. \feat{lag168} and the four-week mean are redundant ($\rho=0.99$); trees tolerate this, so we keep both and shuffle them jointly when measuring importance. Raw holiday counts become ratios (HSI) because volume halved. We add flags for a holiday on a weekend and for the night before one, as Thanksgiving pickups at 00:00--04:00 are about twice normal.
 
@@ -136,7 +136,7 @@ A (8) & zone, month, day, weekday, hour; \feat{lag2}, \feat{lag24}, \feat{lag168
 R (12) & A + mean and sd of the last 6 usable hours, 4-week mean of the same hour, recent-to-last-week ratio: level, volatility, steadier cycle, unusual week (H1) \\
 F (9) & flags for Dec 24, Dec 25, Thanksgiving and next day; days to holiday; weekend before; holiday $\times$ 6-hour block; holiday on weekend; night before (H2, H4) \\
 S (2) & HSI; number of past years behind it (H3) \\
-B (12) & top 12 of C's 23 by association with the target, chosen inside each fold: can a ranking replace design? \\
+B (12) & top 12 of C's 23 by association with the target, chosen on each fold's training years (all six for 2025): can a ranking replace design? \\
 \bottomrule
 \end{tabularx}
 \caption{Feature sets. B has 12 features to match the size of R.}
@@ -151,7 +151,7 @@ where $H$ is total pickups in that block on past holidays and $N$ the matching t
 
 \textbf{Model.} We use LightGBM \citep{ke2017} with L1 loss. Trees learn the interactions that drive demand (zone $\times$ hour $\times$ holiday), handle mixed categories and skewed counts, and fit 600,714 rows in under a minute. L1 matches our metric and limits the pull of extreme hours. A deep graph network would have only three to five past Christmases per fold to learn from, and our question concerns features, which a fast model lets us ablate exactly.
 
-\textbf{Search.} For each fold we fit on all but the last training year and pick the setting with the lowest November--December MAE on that year. The grid is leaves \{15, 31, 63\}, minimum leaf size \{50, 200\} and trees \{200, 500, 1000\} at learning rate 0.05: small to moderate trees, with leaves larger than the 24 rows that one zone contributes on one holiday. Every fold chose 63, 200 and 1000. Tuning uses Set R and all sets share the result, which favors the baseline if anyone. The choice lies on the edge of the grid, but going from 500 to 1000 trees lowered validation MAE by only 0.3--1.3\%. Ridge regression chose $\alpha=100$ from \{0.1, 1, 10, 100\}.
+\textbf{Search.} For each fold we fit on all but the last training year and pick the setting with the lowest November--December MAE on that year. The grid is leaves \{15, 31, 63\}, minimum leaf size \{50, 200\} and trees \{200, 500, 1000\} at learning rate 0.05: leaves larger than the 24 rows that one zone contributes on one holiday. Every fold chose 63, 200 and 1000. Tuning uses Set R and all sets share the result, which favors the baseline if anyone. The choice is at the edge of the grid, but the result does not depend on it: over the folds, C cuts Christmas MAE by 9.1\%, 8.6\% and 8.1\% with 500, 1000 and 2000 trees (checked later, without 2025). Ridge regression chose $\alpha=100$ from \{0.1, 1, 10, 100\}.
 
 \section{Experimental Setup}
 \label{sec:setup}
@@ -194,9 +194,9 @@ R+S (14) & 6.99\sd{1.00} & 8.63\sd{0.33} & 8.59\sd{0.56} & \textbf{7.31} & \text
 \label{tab:main}
 \end{table*}
 
-\textbf{Christmas error falls.} In 2025 Set C lowers Christmas MAE from 8.12 to 7.31 (Table~\ref{tab:main}), a 9.95\% cut that clears the 5\% bar. The paired difference is 0.81 trips, 95\% CI [0.36, 1.33], block bootstrap $p=0.002$; 3- and 12-hour blocks agree. The sign repeats in every year (Table~\ref{tab:years}), three of four years exceeding 5\%. On the three folds alone the gain is $0.66\pm0.39$ trips (paired $t$-test, $p=0.10$, $n=3$), so the claim rests on the four-year pattern, not on one test.
+\textbf{Christmas error falls.} In 2025 Set C lowers Christmas MAE from 8.12 to 7.31 (Table~\ref{tab:main}), a 10.0\% cut that clears the 5\% bar. The paired difference is 0.81 trips, 95\% CI [0.36, 1.33], block bootstrap $p=0.002$; 3- and 12-hour blocks agree. On the three folds alone the gain is $0.66\pm0.39$ trips (paired $t$-test, $p=0.10$, $n=3$), so the claim rests on the pattern across years: C wins on all four Christmases and all four Thanksgivings (Table~\ref{tab:years}; sign test $p=0.008$ if the eight are independent).
 
-\textbf{Ordinary days get slightly worse, and the rule says no.} MAE on other December days rises from 9.50 to 9.70, or 2.09\%, against a limit of 2\%. \textbf{Set C is therefore not adopted as an always-on model.} The margin is thin: a post-hoc bootstrap over the 29 days puts the cost between 1.2\% and 3.0\%. Over all 31 December days \lgr{} also has the lower MAE (9.41 against 9.54), and with a 2\% or 10\% gain bar the decision is the same.
+\textbf{Ordinary days get slightly worse, and the rule says no.} MAE on other December days rises from 9.50 to 9.70, or 2.09\%, against a limit of 2\%. \textbf{Set C is therefore not adopted as an always-on model.} The margin is thin: a post-hoc bootstrap over the 29 days puts the cost between 1.2\% and 3.0\%. Over all 31 December days \lgr{} also has the lower MAE (9.41 against 9.54).
 
 \begin{table}[t]
 \centering\small
@@ -215,9 +215,11 @@ Year & Christmas & Thanksgiving & Other Dec \\
 \label{tab:years}
 \end{table}
 
-\textbf{Ablation.} The engineered recent features (R against A) lower other-December error by 8\% in the folds but not Christmas error (7.65 against 7.38): they add more weekly history, which misleads there. Our conclusion does not depend on that baseline: in 2025 C also beats A at Christmas, by 0.96 trips [0.47, 1.50]. Calendar features and HSI are substitutes. Alone, each reaches almost the same 2025 Christmas MAE (7.45 and 7.31) as both together (7.31), because both tell the trees that an hour falls on a quieter holiday. Each costs about 0.2\% or less on ordinary days; only the combination breaks the limit. We saw this after the test, so it is a lead, not a reason to switch models now. Set B matches C at Christmas (difference 0.05 [$-0.15$, 0.30]) but is 5.9\% worse than \lgr{} on other days in 2025, and 9.8\% in the folds: ranking features one at a time dropped the recent-to-last-week ratio in every fold and the weekday in two of three.
+\textbf{Ablation.} The engineered recent features (R against A) lower other-December error by 8\% in the folds but not Christmas error (7.65 against 7.38): they add more weekly history, which misleads there. In 2025 C also beats A at Christmas, by 0.96 trips [0.47, 1.50]. Calendar features and HSI are substitutes. Alone, each reaches almost the same 2025 Christmas MAE (7.45 and 7.31) as both together (7.31), because both tell the trees that an hour falls on a quieter holiday. Only the combination breaks the cost limit. Alone, either would have passed our rule in 2025: R+S gains 9.9\% at a cost of 0.1\%, R+F 8.3\% at 0.2\%. We saw this after the test, so R+S is the candidate for next season, not a model to adopt now. Set B matches C at Christmas (difference 0.05 [$-0.15$, 0.30]) but is 5.9\% worse than \lgr{} on other days in 2025, and 9.8\% in the folds: one-at-a-time ranking drops the recent-to-last-week ratio in every fold.
 
-\textbf{Where the gain is, and is not.} Average bias was already near zero in 2025 (+0.09); the gain comes from within the day. The cut is 13.5\% on Dec 25, 6.9\% on Dec 24, and largest at 12:00--18:00 (13.2\%, 11.35 to 9.85 trips). High-volume zones gain 1.69 trips (11.6\%), low-volume zones 0.34. The development folds were less kind: Dec 24 did not improve (7.89 to 7.93), and low-volume zones got worse (1.53 to 1.78), mainly in 2022, the first year after the pandemic gap. The Dec 25 and high-volume gains repeat in all four years. The gain is similar inside (10.2\%) and outside (9.6\%) the zone of the 2025 congestion charge \citep{tlcnotice}. \textbf{Effort}: the features need only a holiday table and past counts, but add just 0.16 points of Top-14 coverage (49.14\%; ceiling 51.2\%). For the zone list alone, \lgr{} is enough.
+\textbf{Where the gain is, and is not.} The 2025 cut is 13.5\% on Dec 25, 6.9\% on Dec 24, and largest at 12:00--18:00 (13.2\%, 11.35 to 9.85 trips). High-volume zones gain 1.69 trips (11.6\%), low-volume zones 0.34. In the folds, Dec 24 did not improve (7.89 to 7.93), and low-volume zones got worse (1.53 to 1.78), mainly in 2022, the first year after the pandemic gap. The Dec 25 and high-volume gains repeat in all four years. 
+
+\textbf{What it means for dispatch.} The list of zones hardly changes: 11.5 of the 14 recommended zones are in the true top 14 with either model, and coverage rises by just 0.16 points. For the list alone, \lgr{} is enough. The counts do change. If the app sends one car per predicted pickup to those 14 zones, C cuts surplus cars on Dec 24--25, 2025 from 148 to 115 an hour, while missed pickups rise slightly, from 105 to 109.
 
 \section{Analysis}
 \label{sec:analysis}
@@ -229,7 +231,7 @@ Year & Christmas & Thanksgiving & Other Dec \\
 \label{fig:imp}
 \end{figure}
 
-\textbf{Feature effects.} Figure~\ref{fig:imp} tests each feature. The daily and weekly cycle matters most: shuffling it adds 39.0 trips [32.7, 45.8], since weekly history, though biased at Christmas, still tells busy zones from quiet ones. The calendar group adds 3.15 [1.89, 4.41] and HSI 1.13 [0.53, 1.68]. Within F the work is done by holiday $\times$ block (1.83) and days to holiday (0.38); the Dec 25 flag (0.06, interval includes zero) looks useless only because the block feature contains it. \feat{lag168} alone adds 0.16, as the four-week mean replaces it. Effects below 0.05 trips have no practical value.
+\textbf{Feature effects.} Figure~\ref{fig:imp} tests each feature. The daily and weekly cycle matters most: shuffling it adds 39.0 trips [32.7, 45.8], since weekly history, though biased at Christmas, still tells busy zones from quiet ones. The calendar group adds 3.15 [1.89, 4.41] and HSI 1.13 [0.53, 1.68]. Within F the work is done by holiday $\times$ block (1.83) and days to holiday (0.38); the Dec 25 flag (0.06, interval includes zero) looks useless only because the block feature contains it. Effects below 0.05 trips have no practical value.
 
 \textbf{Hypotheses.} Table~\ref{tab:hyp} gives the verdicts. Three of the four hold. H3 does not: zones do repeat their reaction (\S\ref{sec:eda}), but a model with zone, hour and a holiday flag learns the same pattern from its training rows. H4 holds because \lgr{} can memorize ``Dec 25'' from month and day, but not a Thanksgiving that moves between Nov 22 and 28.
 
@@ -257,11 +259,11 @@ H4 & F lowers MAE by 3.36 on Thanksgiving, 0.67 at Christmas (2025) & supported 
 \label{fig:nbh}
 \end{figure}
 
-\textbf{Who keeps moving? (RQ2, exploratory, done after the test.)} \emph{Chinatown reverses Christmas.} In the morning it is nearly as quiet as elsewhere, but at 11:00--23:00 it keeps 118\% of normal over seven years, against 45\% in the median zone (Figure~\ref{fig:nbh}a). It ranks first of 52 zones in each of the last four years and in the top four in all seven. Is it simply busy on any holiday? Thanksgiving says no: there it keeps 77\% and ranks tenth. Northern Harlem also stays above normal at Christmas, but even more so at Thanksgiving; Chinatown is the opposite (Figure~\ref{fig:nbh}b). This fits the Jewish American custom of eating Chinese food on Christmas \citep{npr2007}, but also residents who do not celebrate it or shops that stay open; trips cannot tell these apart. The zone is small (149--658 trips on Dec 25).
+\textbf{Who keeps moving? (RQ2, exploratory, done after the test.)} \emph{Chinatown reverses Christmas.} In the morning it is nearly as quiet as elsewhere, but at 11:00--23:00 it keeps 118\% of normal over seven years (91--161\% by year), against 45\% in the median zone (39--54\%; Figure~\ref{fig:nbh}a). It ranks first of 52 zones in each of the last four years. Is it simply busy on any holiday? Thanksgiving says no: there it keeps 77\% and ranks tenth, below its Christmas level in all seven years (sign test $p=0.016$). Northern Harlem also stays above normal at Christmas, but even more so at Thanksgiving; Chinatown is the opposite (Figure~\ref{fig:nbh}b). This fits the Jewish American custom of eating Chinese food on Christmas \citep{npr2007}, but also residents who do not celebrate it or shops that stay open; trips cannot tell these apart. The zone is small (149--658 trips on Dec 25).
 
-\emph{The citywide link is about neighborhoods, not Christmas.} Across zones, the Chinese share of restaurants correlates with the demand kept on Dec 25 ($\rho=0.52$, 0.38, 0.42 in 2017--19, 2022--24, 2025). Controlling for latitude, volume and weekend share it stays positive in every year, 0.30 overall ($p=0.03$), but it is 0.23 ($p=0.10$) without Chinatown and as strong at Thanksgiving. It marks neighborhoods that slow less on any holiday.
+\emph{The citywide link is about neighborhoods, not Christmas.} Across zones, the Chinese share of restaurants correlates with the demand kept on Dec 25 ($\rho=0.52$, 0.38, 0.42 in 2017--19, 2022--24, 2025). Controlling for latitude, volume and weekend share it stays positive in every year, 0.30 overall ($p=0.03$), but it is 0.23 ($p=0.10$) without Chinatown and as strong at Thanksgiving. It marks areas that slow less on any holiday.
 
-\textbf{Largest errors.} In Table~\ref{tab:err}, the two Christmas Eve errors share a cause: last week's value is far above the newest one, and the model only partly discounts it. Both are busy residential areas, where \lgr{} errs even more. Earlier years show the same failure, because Dec 24 depends on the weekday: evening pickups were about 0.8 of normal on a Sunday (2017, 2023) and 0.5 otherwise. The third is the reverse: Penn Station was also under-predicted on Dec 25 afternoons in every development year, by 20--28 trips an hour, probably because trains still arrive. The shared pattern is zone type; \textbf{first fix}: a zone-type feature (hub, office, residential, dining) crossed with the holiday block.
+\textbf{Largest errors.} In Table~\ref{tab:err}, the two Christmas Eve errors share a cause: last week's value is far above the newest one, and the model only partly discounts it. \lgr{} errs even more. Earlier years show the same failure, because Dec 24 depends on the weekday: evening pickups were about 0.8 of normal on a Sunday (2017, 2023) and 0.5 otherwise. The third is the reverse: Penn Station was also under-predicted on Dec 25 afternoons in every development year, by 20--28 trips an hour; trains that still arrive are a likely but untested reason. The shared pattern is zone type; \textbf{first fix}: a zone-type feature (hub, office, residential, dining) crossed with the holiday block.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -282,9 +284,9 @@ Penn, 25th 14h & 239 & 118 & $-$121 & 138 & 117 & 221 \\
 \section{Conclusion \& Limitations}
 \textbf{RQ1.} Once a model sees recent demand, holiday features still cut Christmas MAE by 10.0\% in 2025 (0.81 trips per zone-hour) and by 3.2--13.8\% in the three years before. They cost 2.09\% on other December days, just over our limit. Most of the value is in knowing the date. \textbf{RQ2.} Northern Harlem keeps its 11:00--23:00 demand on both holidays, Chinatown only at Christmas.
 
-\textbf{Recommendation.} Keep \lgr{} as the everyday model. Before next season, validate a switch that uses the holiday model only on Dec 24--25 and Thanksgiving, to size supply, and keep a few cars near Chinatown from 11:00 on Dec 25.
+\textbf{Recommendation.} Keep \lgr{} as the everyday model. Before next season, validate R+S, or a switch that uses C only on Dec 24--25 and Thanksgiving, to size supply; keep a few cars near Chinatown from 11:00 on Dec 25.
 
-\textbf{Limitations.} Each year offers one Christmas, so intervals within a year are narrow evidence. Pickups are served yellow taxi trips, not demand; Uber and Lyft are excluded. Weather and events are not in the inputs. The restaurant file is a 2026 snapshot, and RQ2 is correlational. The 5\% and 2\% limits are our judgment. \textbf{Next experiment}: test the switch and the zone-type feature on the 2026 season, with the rule again fixed first.
+\textbf{Limitations.} Each year offers one Christmas, so intervals within a year are narrow evidence. Pickups are served yellow taxi trips, not demand; Uber and Lyft are excluded. Weather and events are not in the inputs. The restaurant file is a 2026 snapshot, and RQ2 is correlational. The 5\% and 2\% limits are our judgment. \textbf{Next experiment}: test R+S, the switch and the zone-type feature on the 2026 season, with the rule again fixed first.
 
 \section*{Contributions of Each Member}
 \ifanon
@@ -301,6 +303,6 @@ Member names and roles are given in the named version.
 \item \textbf{\todo{Name 7}}: \todo{tasks and sections}
 \end{itemize}
 \fi
-\textbf{AI Usage Statement.} OpenAI Codex helped draft the experiment plan. Claude Code (Claude Opus 5.5) helped write the data, modeling and plotting code, run the experiments, check citations and draft this report. Claude (Opus 5.6) proposed, ran and drafted the restaurant analysis.\ifanon\else{} \todo{Team to confirm: what each member checked or rewrote}\fi
+\textbf{AI Usage Statement.} OpenAI Codex helped draft the experiment plan. Claude Code (Claude Opus 5.5) helped write the data, modeling and plotting code, run the experiments, check citations and draft this report. Claude (Opus 5.6) proposed, ran and drafted the restaurant analysis and post-test checks.\ifanon\else{} \todo{Team to confirm: what each member checked or rewrote}\fi
 
 \bibliography{refs}

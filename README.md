@@ -35,6 +35,7 @@ python3 src/12_final_tuning.py    # parameter selection for the final model (dev
 python3 src/13_final_test.py --dry-run   # rehearsal of the final run on 2024
 python3 -m pytest tests           # leakage and inference tests
 python3 src/14_neighborhoods.py   # after the test: restaurants and Christmas demand by zone (needs shapely)
+python3 src/15_robustness.py      # after the test: tree count (development folds) and dispatch impact
 ```
 
 The design is frozen in [`FREEZE.md`](FREEZE.md) (tag `design-freeze`). Only after that,
