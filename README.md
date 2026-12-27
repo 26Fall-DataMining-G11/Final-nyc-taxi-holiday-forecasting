@@ -1,8 +1,22 @@
-# Do holidays still need their own forecasting features?
+# Who Still Takes a Taxi on Christmas?
+
+**Holiday features and neighborhoods in Manhattan taxi demand forecasting**
 
 Hourly Yellow Taxi pickup forecasting for the 69 Manhattan zones, NYCU Data Mining final project (Team G11).
 
 Question: once a model already sees the most recent completed hour, how much do holiday calendar features and each zone's historical holiday response (HSI) still improve the forecast on Christmas Eve / Christmas Day? Thanksgiving, whose date moves every year, is the second holiday.
+
+## Main results (2025 test, run once)
+
+| MAE, trips per zone-hour | Everyday model (LGBM-R) | + holiday features (Set C) | Change |
+|---|---|---|---|
+| Christmas (Dec 24-25) | 8.12 | 7.31 | -10.0% |
+| Thanksgiving | 12.49 | 9.08 | -27.3% |
+| Other December days | 9.50 | 9.70 | +2.09% (limit fixed beforehand: 2%) |
+
+Set C misses the ordinary-day limit, so it is not adopted as an always-on model. In an exploratory analysis after the test, Chinatown keeps 118% of its normal demand on Christmas (11:00-23:00) against 45% in the median zone.
+
+Report: `report/FinalProject_G11_report.pdf`. Slides: `slides/FinalProject_G11_presentation.pdf`.
 
 ## Data
 
@@ -36,6 +50,7 @@ python3 src/13_final_test.py --dry-run   # rehearsal of the final run on 2024
 python3 -m pytest tests           # leakage and inference tests
 python3 src/14_neighborhoods.py   # after the test: restaurants and Christmas demand by zone (needs shapely)
 python3 src/15_robustness.py      # after the test: tree count (development folds) and dispatch impact
+python3 src/16_slide_charts.py    # charts used in the slides
 ```
 
 The design is frozen in [`FREEZE.md`](FREEZE.md) (tag `design-freeze`). Only after that,
